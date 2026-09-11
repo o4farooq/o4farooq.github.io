@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.406814e8.css",
-    "main.js": "/static/js/main.8f454c9c.js",
+    "main.css": "/static/css/main.30ebad84.css",
+    "main.js": "/static/js/main.5e3e6d99.js",
     "static/js/453.b05d8aa5.chunk.js": "/static/js/453.b05d8aa5.chunk.js",
     "static/media/IMG_3760.jpg": "/static/media/IMG_3760.19f6c266d2e4d1938d16.jpg",
     "static/media/IMG_3745.png": "/static/media/IMG_3745.80af5ba03e2aa4f1f56d.png",
@@ -45,6 +45,7 @@
     "static/media/MatlabLogo.png": "/static/media/MatlabLogo.9fcb98eb6f153bbd66e8.png",
     "static/media/Screenshot 2025-08-20 at 2.41.36 PM.png": "/static/media/Screenshot 2025-08-20 at 2.41.36 PM.eca1546eac3f949004c1.png",
     "static/media/Screenshot 2025-08-20 at 2.14.14 PM.png": "/static/media/Screenshot 2025-08-20 at 2.14.14 PM.3f0bc0dbfdc5f2387b53.png",
+    "static/media/Tesla Logo.png": "/static/media/Tesla Logo.c0f043fc0094c7436fe1.png",
     "static/media/2r.jpeg": "/static/media/2r.82796a6bd303e3a956e6.jpeg",
     "static/media/IMG_3805.jpg": "/static/media/IMG_3805.a1cfe175a6061421cc9b.jpg",
     "static/media/IC++Logo.svg.png": "/static/media/IC++Logo.svg.904c659a2c4e76605892.png",
@@ -61,12 +62,12 @@
     "static/media/fusionLogo.png": "/static/media/fusionLogo.a4c8a909b0b6bf80b287.png",
     "static/media/almagLogo.webp": "/static/media/almagLogo.d46ab3f73c075eea849e.webp",
     "index.html": "/index.html",
-    "main.406814e8.css.map": "/static/css/main.406814e8.css.map",
-    "main.8f454c9c.js.map": "/static/js/main.8f454c9c.js.map",
+    "main.30ebad84.css.map": "/static/css/main.30ebad84.css.map",
+    "main.5e3e6d99.js.map": "/static/js/main.5e3e6d99.js.map",
     "453.b05d8aa5.chunk.js.map": "/static/js/453.b05d8aa5.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.406814e8.css",
-    "static/js/main.8f454c9c.js"
+    "static/css/main.30ebad84.css",
+    "static/js/main.5e3e6d99.js"
   ]
 }
