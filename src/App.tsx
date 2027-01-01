@@ -33,7 +33,7 @@ function App() {
         <Project mode={mode}/>
         <Contact />
       </FadeIn>
-      <Footer mode={mode} />
+      <Footer />
     </div>
   );
 }

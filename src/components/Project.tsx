@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Chip from '@mui/material/Chip';
+import ArrowIcon from '@mui/icons-material/ArrowOutward';
 import thumb1 from '../assets/images/piano.png';
 import thumb2 from '../assets/images/engLogo.png';
 import thumb3 from '../assets/images/Screenshot 2025-08-14 at 9.13.47 PM.png';
@@ -517,15 +518,46 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
     }
   }, [selected]);
 
+  useEffect(() => {
+    if (selected === null) return;
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [selected]);
+
   return (
-    <div className={`projects-container ${mode}`} id="projects">
-      <h1>Projects</h1>
+    <div className="page-section" id="projects">
+      <h1 className="section-title">Projects</h1>
       <div className="projects-grid">
         {projects.map((p, i) => (
-          <div key={i} className="project" onClick={() => setSelected(i)}>
-            <img src={p.thumb} alt={p.title} />
-            <h2>{p.title}</h2>
-            <div className="flex-chips-preview">
+          <div
+            key={i}
+            className="project panel"
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelected(i)}
+            onMouseMove={e => {
+              const box = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty('--light-x', `${e.clientX - box.left}px`);
+              e.currentTarget.style.setProperty('--light-y', `${e.clientY - box.top}px`);
+            }}
+            onKeyDown={e => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelected(i);
+              }
+            }}
+          >
+            <div className="project-image">
+              <img src={p.thumb} alt={p.title} />
+            </div>
+            <div className="project-body">
+              <div className="project-heading">
+                <h2>{p.title}</h2>
+                <ArrowIcon className="project-arrow" />
+              </div>
               <div className="chip-container">
                 {p.tags.map((tag, idx) => (
                   <Chip key={idx} className="chip" label={tag} />
@@ -540,12 +572,11 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
         <div className="project-modal" onClick={() => setSelected(null)}>
           <div className="modal-backdrop" />
           <div className={`modal-card ${mode}`} onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelected(null)}>
-              &times;
-            </button>
-
-            <div className="modal-section">
+            <div className="modal-section modal-title">
               <h2>{projects[selected].title}</h2>
+              <button className="modal-close" aria-label="Close" onClick={() => setSelected(null)}>
+                &times;
+              </button>
             </div>
 
             {/* ✅ New Meta Section */}

@@ -3,10 +3,10 @@
 import React from "react";
 import Chip from "@mui/material/Chip";
 
-import teslaLogo from "../assets/images/Tesla Logo.png";
-import owensLogo from "../assets/images/owensLogo.png";
+import teslaLogo from "../assets/images/tab-tesla.png";
+import owensLogo from "../assets/images/tab-owens.png";
 import almagLogo from "../assets/images/almagLogo.webp";
-import visionLogo from "../assets/images/VISION_Visuel-Post-Windoor-2023_V3.jpg";
+import visionLogo from "../assets/images/tab-vision.jpg";
 
 import "../assets/styles/Timeline.scss";
 
@@ -43,14 +43,14 @@ const labelsVision = [
 
 const Timeline: React.FC<TimelineProps> = ({ mode }) => {
   return (
-    <div id="history">
-      <div className="items-container">
+    <div id="history" className="page-section">
+      <div>
 
-        <h1 className="timeline-header">
+        <h1 className="section-title">
           Experience
         </h1>
 
-        <div className={`vt-container ${mode}`}>
+        <div className={`vt-container panel ${mode}`}>
           <div className="content">
 
             {/* ========================= */}

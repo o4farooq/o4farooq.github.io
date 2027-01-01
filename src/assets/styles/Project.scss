@@ -1,466 +1,366 @@
-.projects-container {
-  background: inherit;
-
-  &.light {
-    background: #f8f9fa;
-  }
-  &.dark {
-    background: #000000;
-  }
-
-  padding: 5% 7%;
-  color: inherit;
-
-  h1 {
-    margin-bottom: 1rem;
-  }
-}
-
+/* Five equal cards: three on top, two centred underneath. */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 40px;
-  max-width: 1800px;
-  margin: 0 auto;
-
-  @media (max-width: 700px) {
-    display: block;
-  }
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 1.5vw, 22px);
 }
 
 .project {
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, outline 0.2s ease;
+  position: relative;
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease;
 
-  .projects-container.light & {
-    background: #ffffff;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  &:nth-child(4) {
+    grid-column: 2 / 4;
   }
 
-  .projects-container.dark & {
-    background: #121111;
-    box-shadow: 0 4px 25px rgba(255, 255, 255, 0.35);
+  /* Soft gold light that follows the cursor (position set in Project.tsx). */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      340px circle at var(--light-x, 50%) var(--light-y, 50%),
+      var(--gold-spot),
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
   }
 
-  &:hover {
-    transform: translateY(-4px);
-    outline-offset: 2px;
-
-    .projects-container.light & {
-      outline: 2px solid #000;
-    }
-    .projects-container.dark & {
-      outline: 2px solid #fff;
-    }
+  .project-image {
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
   }
 
   img {
-    width: 100%;
-    height: 185px; // ⬅️ lowered image height
-    object-fit: cover;
     display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .project-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: clamp(20px, 1.9vw, 28px);
+  }
+
+  .project-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   h2 {
-    font-size: 1.25rem;
-    margin: 0.4rem 1rem 0.2rem;
-  }
-
-  p {
-    font-size: 0.78rem;
-    margin: 0 1rem 0.8rem;
+    margin: 0;
+    font-size: clamp(1.25rem, 1.75vw, 1.6rem);
+    font-weight: 620;
     line-height: 1.2;
-    max-height: 2.6em; // ⬅️ truncate tall text naturally
-    overflow: hidden;
-    text-overflow: ellipsis;
+    letter-spacing: -0.02em;
+    word-spacing: 0.12em;
   }
 
-  @media (max-width: 700px) {
-    margin-bottom: 2rem;
+  .project-arrow {
+    flex: none;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background: var(--gold-tint);
+    color: var(--accent-text);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s ease;
   }
-}
-
-.zoom {
-  border-radius: 5px;
-  transition: none !important;
-  margin: 0 auto;
-
-  &:hover {
-    transform: none !important;
-  }
-}
-
-.project-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  .modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-  }
-
-  .modal-card {
-    position: relative;
-    border-radius: 12px;
-    padding: 2rem;
-    max-width: 900px;
-    width: 85%;
-    max-height: 100vh;
-    overflow-y: auto;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-    color: inherit;
-    transition: background 0.3s, color 0.3s;
-
-    &.light {
-      background: #ffffff;
-      color: #000;
-    }
-
-    &.dark {
-      background: #121111;
-      color: #fff;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-      max-width: 600px; // increase modal image width
-      height: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    h2 {
-      margin-top: 0;
-    }
-
-    p {
-      margin: 0 0 1rem;
-    }
-
-    a {
-      display: inline-block;
-      margin-top: 0.5rem;
-      color: #00d2ff;
-      text-decoration: underline;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.75rem;
-      background: transparent;
-      border: none;
-      font-size: 2rem;
-      color: inherit;
-      cursor: pointer;
-    }
-  }
-
-    /* ====== Flex Chips for Skills ====== */
-
-  .flex-chips {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    line-height: 2;
-    margin: 0.5rem 0;
-
-    .chip-title {
-      color: white;
-      padding-right: 10px;
-    }
-  }
-
-  .flex-chips .MuiChip-root {
-    margin-right: 0.5em;
-    background: linear-gradient(90deg, #fddb4d, #f3ae2c) !important;
-    color: rgb(39, 40, 34) !important;
-    font-size: 0.8rem !important;
-    height: 25px !important;
-    font-family: 'Courier Prime', monospace;
-
-    span {
-      color: rgb(39, 40, 34);
-    }
-
-    svg {
-      height: 15px !important;
-    }
-  }
-
-  .light-mode .chip:hover {
-    outline: 2px solid #000 !important;
-  }
-
-  .dark-mode .chip:hover {
-    outline: 2px solid #fff !important;
-  }
-}
-
-/*===============================
-  Chip Styles
-===============================*/
-.chip {
-  color: rgb(39, 40, 34) !important;
-  background: linear-gradient(90deg, #fddb4d, #f3ae2c) !important;
-  font-size: 0.75rem !important;
-  height: 21px !important;
-
-  span {
-    font-family: 'Courier Prime', monospace;
-    color: rgb(39, 40, 34);
-  }
-
-  svg { height: 15px !important; }
-
-  &:hover {
-    outline: 2px solid currentColor !important;
-  }
-}
-
-.flex-chips-preview {
-  margin-top: 0.5rem;
 }
 
 .chip-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;            // space between chips
-  padding-left: 1rem;   // indent from left
-  padding-bottom: 1rem;
+  gap: 8px;
 }
 
-.flex-skills-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
+@media (hover: hover) {
+  .project:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
 
-.flex-skills-row strong {
-  white-space: nowrap;
-}
-
-@media (max-width: 480px) {
-  .project-modal {
-    align-items: stretch;         // fill vertical space
-    justify-content: stretch;     // fill horizontal space
-
-    .modal-card {
-      width: 100vw;               // full screen width
-      height: 100vh;              // full screen height
-      border-radius: 0 !important;
-      padding: 1.5rem 1rem !important;
-      max-width: none !important;
-      max-height: none !important;
+    &::after {
+      opacity: 1;
     }
-  }
-
-  .project-modal .project-meta div {
-    font-size: 0.9rem !important;
-  }
-
-  .project-modal .modal-section p {
-    font-size: 0.75rem !important;
-  }
-
-  .project-modal .MuiChip-root {
-    font-size: 0.6rem !important;
-    height: 16px !important;
-    padding: 0 4px !important;
-    min-width: unset !important; // ⬅️ override default Material UI min width if needed
-
-  }
-
-  .project-modal .MuiChip-root span {
-    font-size: 0.6rem !important;
-  }
-}
-
-.gallery-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start; // <- was 'center'
-  text-align: left;        // <- was 'center'
-
-  img {
-    align-self: center;    // <- to keep the image centered
-  }
-
-  .caption {
-    text-align: center;    // <- if you still want the caption centered
-  }
-
-  details {
-    width: 100%;
-    max-width: 600px;
-    margin-top: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .project-modal h3 {
-    margin-bottom: 4px !important;
-  }
-
-  .project-modal .gallery-item {
-    margin-bottom: 0px !important;
-  }
-
-  .project-modal .gallery-item img {
-    margin-bottom: 2px !important; /* tighten image-to-text gap */
-    display: block;
-    max-width: 100%;
-    height: auto;
-  }
-
-  .project-modal .gallery-item p {
-    margin-top: 2px !important; /* reduce space above text */
-    font-size: 0.85rem !important;
-    text-align: left;
-  }
-
-  .project-modal details summary {
-    font-size: 0.9rem !important;
-    padding: 0.4rem 0 !important;
-  }
-  
-  .project-modal details p {
-    font-size: 0.75rem !important;
-    line-height: 1.3 !important;
-  }
-
-  .project-modal details img {
-    max-width: 100% !important;
-    height: auto !important;
-    border-radius: 8px;
-  }
-
-  .project-modal details {
-  margin-top: 0.5rem !important;
-  padding: 0 0.5rem !important;
-}
-
-.project-modal summary {
-  font-weight: 600;
-  font-size: 0.9rem !important;
-}
-}
-
-details.subsection {
-  margin-left: 1.5rem; // or adjust to taste
-}
-
-.skills-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-}
-
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem; // <-- This controls the spacing between chips
-}
-
-
-.accordion-text {
-    text-align: left !important;
-    margin-left: 0 !important;
-    align-self: flex-start !important;
-}
-
-.accordion-content-layout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem; // spacing between text and image
-  flex-wrap: wrap; // for responsiveness
-
-  .text-side {
-    flex: 1;
-    min-width: 250px;
-  }
-
-  .image-side {
-    flex: 1;
-    min-width: 250px;
 
     img {
-      max-width: 100%;
-      border-radius: 10px;
+      transform: scale(1.05);
+    }
+
+    .project-arrow {
+      background: var(--accent);
+      color: var(--on-accent);
+      transform: rotate(45deg);
     }
   }
 }
 
-.accordion-content-layout {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.3s ease-in;
-
-  details[open] & {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-details.subsection img {
-  max-width: 400px;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  display: block;
-  margin: 0.5rem auto;
-}
-
-@media (min-width: 1600px) {
+/* Two per row, with the last one centred. */
+@media (max-width: 1180px) {
   .projects-grid {
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 50px;
-    max-width: 2000px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .project img {
-    height: 230px;
+  .project:nth-child(4) {
+    grid-column: span 2;
   }
 
-  .project h2 {
-    font-size: 1.8rem;
-  }
-
-  .project p {
-    font-size: 1.1rem;
+  .project:nth-child(5) {
+    grid-column: 2 / 4;
   }
 }
 
-@media (max-width: 768px) {
-  body.modal-open {
-    overflow: hidden;
-    position: fixed;
-    width: 100%;
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project:nth-child(n) {
+    grid-column: auto;
   }
 }
 
+/*===============================
+  Project pop-up
+===============================*/
 .project-modal {
-  touch-action: none;
-  overscroll-behavior: contain;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+  }
 }
 
 .modal-card {
-  -webkit-overflow-scrolling: touch;
+  --pad: clamp(20px, 5vw, 56px);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 920px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  padding: 0 var(--pad) var(--pad);
+  overflow-y: auto;
   overscroll-behavior: contain;
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--ink);
+
+  /* Spacing comes from margins below rather than blank lines. */
+  br {
+    display: none;
+  }
+
+  h2,
+  h3 {
+    margin: 48px 0 16px;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* Title bar stays put while the details scroll underneath it. */
+  .modal-title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 76px;
+    margin: 0 calc(-1 * var(--pad));
+    padding: 12px var(--pad);
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .modal-title h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+    font-stretch: 108%;
+    font-weight: 640;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    margin: 0 0 16px;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto 24px;
+    border-radius: 10px;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    margin: 20px auto 0;
+    border-radius: 10px;
+    background: #000;
+  }
+
+  a {
+    display: inline-block;
+    padding: 10px 0;
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .modal-close {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--ink);
+    }
+  }
+
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 28px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+
+    strong {
+      display: block;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+  }
+
+  /* Expandable build details */
+  details.subsection {
+    border-top: 1px solid var(--line);
+
+    &:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+
+    &[open] {
+      padding-bottom: 20px;
+    }
+
+    &[open] > summary::after {
+      transform: rotate(-135deg);
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    font-size: 1.125rem;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      flex: none;
+      width: 9px;
+      height: 9px;
+      margin: 0 6px;
+      border: solid var(--accent-text);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .project-modal {
+    padding: 0;
+  }
+
+  .modal-card {
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    padding-bottom: 48px;
+    border: 0;
+    border-radius: 0;
+
+    p {
+      font-size: 1rem;
+    }
+
+    /* Outranks the inline 70% width so photos fill the phone screen. */
+    img {
+      max-width: 100% !important;
+    }
+
+    .project-meta {
+      grid-template-columns: 1fr;
+
+      strong {
+        display: inline;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project,
+  .project img,
+  .project .project-arrow {
+    transition: none;
+  }
+
+  .project:hover,
+  .project:hover img {
+    transform: none;
+  }
 }

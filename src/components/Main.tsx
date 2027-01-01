@@ -16,6 +16,7 @@ function Main() {
     let j = 0;
     let isDeleting = false;
     let currentWord = '';
+    let timer: ReturnType<typeof setTimeout>;
     const typingElement = document.querySelector(".typing-text");
   
     const type = () => {
@@ -44,45 +45,50 @@ function Main() {
         speed = 500; // pause before typing new word
       }
   
-      setTimeout(type, speed);
+      timer = setTimeout(type, speed);
     };
   
     type();
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (
-    <div className="container">
+    <div className="hero">
       <div className="about-section">
         <div className="content">
-
           <h1>Omer Farooq</h1>
-          <h2 className="typing-line fade-in">
-            I'm a <span className="typing-text highlight-text"></span>
-          </h2>
 
-          {/* Action Buttons */}
-          <div className="action-buttons">
-            <button className="btn projects-btn" onClick={scrollToProjects}>
-              My Projects
-            </button>
-            <a className="btn resume-btn" href="/Omer Summer 2026 Resume.pdf" target="_blank" rel="noreferrer">
-              <DescriptionOutlinedIcon /> Resume
-            </a>
-          </div>
+          <div className="hero-row">
+            <h2 className="typing-line">
+              I'm a <span className="typing-text"></span>
+            </h2>
 
-          {/* Scroll Down Arrow */}
-          <div
-            className="down-arrow-container"
-            onClick={() => {
-              const section = document.getElementById("expertise");
-              if (section) {
-                section.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-          >
-            <div className="down-arrow" />
+            <div className="action-buttons">
+              <button className="btn projects-btn" onClick={scrollToProjects}>
+                My Projects
+              </button>
+              <a className="btn resume-btn" href="/Omer Summer 2026 Resume.pdf" target="_blank" rel="noreferrer">
+                <DescriptionOutlinedIcon /> Resume
+              </a>
+            </div>
           </div>
         </div>
+
+        {/* Scroll Down Arrow */}
+        <button
+          type="button"
+          className="down-arrow-container"
+          aria-label="Scroll to About"
+          onClick={() => {
+            const section = document.getElementById("expertise");
+            if (section) {
+              section.scrollIntoView({ behavior: "smooth" });
+            }
+          }}
+        >
+          <span className="down-arrow" />
+        </button>
       </div>
     </div>
   );

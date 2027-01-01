@@ -14,6 +14,7 @@ import ansysDark  from '../assets/images/ANSYSLogo.png';
 import fusionLogo from '../assets/images/fusionLogo.png';
 import visualLogo from '../assets/images/Visual-Studio-Logo-2019.png';
 
+import MedalIcon from '@mui/icons-material/WorkspacePremiumOutlined';
 import Chip from '@mui/material/Chip';
 import '../assets/styles/Expertise.scss';
 
@@ -28,97 +29,73 @@ function Expertise({ mode }: { mode: string }) {
   const ansysLogo    = mode === "dark" ? ansysLight    : ansysDark;
 
   return (
-    <div className="container" id="expertise">
-      <div className="skills-container">
-        <div className="skills-grid">
-          {/* Education Section */}
-          <div className="skill">
-            <h1 style={{
-              fontSize: "2.5rem",
-              fontWeight: "bold",
-              letterSpacing: "1px",
-              background: "linear-gradient(270deg, #fddb4d, #f3ae2c)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent"
-            }}>
-            <div
-                style={{
-                  display: 'block',
-                }}
-                className="mobile-break"
-              >
-                <br />  
-              </div>
-            EDUCATION
-            </h1>
+    <div className="page-section" id="expertise">
+      <div className="skills-grid">
+        {/* Education */}
+        <div className="skill panel education">
+          <h1>EDUCATION</h1>
 
-            <img
-              className="waterloo-logo"
-              src={waterlooLogo}
-              alt="Waterloo Logo"
-              draggable={false}
-              onDragStart={e => e.preventDefault()}
-            />
+          <img
+            className="waterloo-logo"
+            src={waterlooLogo}
+            alt="Waterloo Logo"
+            draggable={false}
+            onDragStart={e => e.preventDefault()}
+          />
 
-            <h3 className="italic-text">BASc in Mechanical Engineering</h3>
+          <h3>BASc in Mechanical Engineering</h3>
 
-            <p className="term-text">
-              <span className="term-gradient">Mechatronics Specialization</span>
+          <div className="details">
+            <p className="detail-text">
+              <span className="detail-value">Mechatronics Specialization</span>
             </p>
-            <p className="term-text">
+            <p className="detail-text">
               Current:
-              <span className="term-gradient">Term 3A</span>
+              <span className="detail-value">Term 3A</span>
             </p>
-            
           </div>
+        </div>
 
-          {/* Current Role & Skills Section */}
-          <div className="skill current">
-            <h1 style={{
-              fontSize: "2.5rem",
-              fontWeight: "bold",
-              letterSpacing: "1px",
-              background: "linear-gradient(90deg, #00d2ff 0%, #3a47d5 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent"
-            }}>
-              AWARDS
-            </h1>
+        {/* Awards */}
+        <div className="skill panel awards">
+          <MedalIcon className="medal" />
+          <h1>AWARDS</h1>
+          <p className="award">President's Scholarship</p>
+        </div>
 
-            <p className="blue-term">
-              <span className="term-gradient">President's Scholarship</span>
-            </p>
-            {/* under your “Current Term” heading */}
+        {/* Skills */}
+        <div className="skill panel skills">
+          <h1>SKILLS</h1>
 
-
-            <h1 style={{
-              fontSize: "2.5rem",
-              fontWeight: "bold",
-              letterSpacing: "1px",
-              background: "linear-gradient(135deg, #FC0839, #F2B0B7)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent"
-            }}>
-              SKILLS
-            </h1>
-
-            <div className="logo-slider">
-              <div className="logo-track">
-                {[...Array(2)].map((_, i) => (
-                  <React.Fragment key={i}>
-                    <img src={cadLogo}    alt="CAD"        draggable={false} onDragStart={e => e.preventDefault()} />
-                    <img src={visualLogo} alt="Visual Studio" draggable={false} onDragStart={e => e.preventDefault()} />
-                    <img src={swLogo}     alt="SolidWorks"  className="logo-ansys" draggable={false} onDragStart={e => e.preventDefault()} />
-                    <img src={matLogo}    alt="MATLAB"      draggable={false} onDragStart={e => e.preventDefault()} />
-                    <img src={plusLogo}   alt="C++"         draggable={false} onDragStart={e => e.preventDefault()} />
-                    <img src={ansysLogo}  alt="Ansys"       className="logo-ansys" draggable={false} onDragStart={e => e.preventDefault()} />
-                    <img src={fusionLogo} alt="Fusion 360"  draggable={false} onDragStart={e => e.preventDefault()} />
-                  </React.Fragment>
-                ))}
-              </div>
+          <div className="logo-slider">
+            <div className="logo-track">
+              {[...Array(4)].map((_, i) => (
+                <React.Fragment key={i}>
+                  <div className="logo-tile">
+                    <img src={cadLogo} alt={i === 0 ? "CAD" : ""} draggable={false} onDragStart={e => e.preventDefault()} />
+                  </div>
+                  <div className="logo-tile">
+                    <img src={visualLogo} alt={i === 0 ? "Visual Studio" : ""} draggable={false} onDragStart={e => e.preventDefault()} />
+                  </div>
+                  <div className="logo-tile wide">
+                    <img src={swLogo} alt={i === 0 ? "SolidWorks" : ""} draggable={false} onDragStart={e => e.preventDefault()} />
+                  </div>
+                  <div className="logo-tile">
+                    <img src={matLogo} alt={i === 0 ? "MATLAB" : ""} draggable={false} onDragStart={e => e.preventDefault()} />
+                  </div>
+                  <div className="logo-tile">
+                    <img src={plusLogo} alt={i === 0 ? "C++" : ""} draggable={false} onDragStart={e => e.preventDefault()} />
+                  </div>
+                  <div className="logo-tile wide">
+                    <img src={ansysLogo} alt={i === 0 ? "Ansys" : ""} draggable={false} onDragStart={e => e.preventDefault()} />
+                  </div>
+                  <div className="logo-tile">
+                    <img src={fusionLogo} alt={i === 0 ? "Fusion 360" : ""} draggable={false} onDragStart={e => e.preventDefault()} />
+                  </div>
+                </React.Fragment>
+              ))}
             </div>
           </div>
-
         </div>
       </div>
     </div>
