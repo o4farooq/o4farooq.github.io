@@ -1,15 +1,67 @@
 footer {
     text-align: center;
-    padding-top: 50px;
-    padding-bottom: 50px;
-
-    svg {
-        width: 1.1em !important;
-        height: 1.1em !important;
+    padding: 50px 0;
+  
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+  
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+  
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      padding: 12px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  
+      svg {
+        width: 1.2rem;
+        height: 1.2rem;
         margin-right: 10px;
+      }
+  
+      &.light {
+        background: #fff;
+        color: #000;
+        border-color: #000;
+  
+        &:hover {
+          background: #000;
+          color: #fff;
+  
+          svg {
+            color: #fff;
+          }
+        }
+      }
+  
+      &.dark {
+        background: #111;
+        color: #fff;
+        border-color: #fff;
+  
+        &:hover {
+          background: #fff;
+          color: #000;
+  
+          svg {
+            color: #000;
+          }
+        }
+      }
     }
+  }
 
-    p {
-        font-size: 0.8em;
-    }
-}
+  

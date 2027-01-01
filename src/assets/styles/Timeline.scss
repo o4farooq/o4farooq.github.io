@@ -1,233 +1,486 @@
 /* src/assets/styles/Timeline.scss */
-/* existing styles above... */
 
-/* ====== Logo Tabs Styles with Responsive Headings ====== */
+html {
+  font-size: 16px;
+}
+
+/* =========================
+   MAIN CONTAINER
+   ========================= */
+
 .vt-container {
-    max-width: 950px;
-    width: 100%;
-    padding: 40px;
-    margin: 40px auto;
-    border-radius: 12px;
-  }
-  
-  /* Light mode */
-  .vt-container.light {
-    background: #ffffff;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-  }
-  .vt-container.light .timeline-header,
-  .vt-container.light .tab-heading,
-  .vt-container.light .text-content p {
-    color: #000000;
-  }
-  
-  /* Dark mode */
-  .vt-container.dark {
-    background: #191a1d;  /* darker navy/black blend */
-    box-shadow: 0 5px 10px rgba(255,255,255,0.2);
-  }
-  .vt-container.dark .timeline-header,
-  .vt-container.dark .tab-heading,
-  .vt-container.dark .text-content p {
-    color: #ffffff;
-  }
-  
-  .vt-container .content {
-    display: flex;
-    align-items: flex-start;
-  }
-  .vt-container input[type="radio"] {
-    display: none !important;
-  }
-  .vt-container .list {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding-left: 8px;
-    gap: 24px; /* space between logos */
-  }
-  .vt-container .list label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 70px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    filter: grayscale(0);
-    opacity: 1;
-  }
-  .vt-container .tab-logo {
-    width: 70px;
-    height: 70px;
-    object-fit: contain;
-    border-radius: 12px;
-  }
-  #almag:checked ~ .list .almag,
-  #vision1:checked ~ .list .vision1,
-  #vision2:checked ~ .list .vision2 {
-    transform: scale(1.2);
-  }
-  #almag:checked ~ .list label:not(.almag),
-  #vision1:checked ~ .list label:not(.vision1),
-  #vision2:checked ~ .list label:not(.vision2) {
-    filter: grayscale(100%);
-    opacity: 0.5;
-  }
-  .vt-container .text-content {
-    flex: 1;
-    margin-left: 80px;
-  }
-  .vt-container .text {
-    display: none;
-  }
-  #almag:checked ~ .text-content .almag,
-  #vision1:checked ~ .text-content .vision1,
-  #vision2:checked ~ .text-content .vision2 {
-    display: block;
-  }
-  
-  /* Global Timeline header */
-  .timeline-header {
-    margin-bottom: 24px;
-    font-size: 2.5rem;
-  }
-  
-  /* Tab heading default style */
-  .tab-heading {
-    font-size: 2rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    background: linear-gradient(270deg, #00d2ff 0%, #3a47d5 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0 0 16px;
-  }
-  
-  .companyName {
-    font-size: 1.5rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    background: linear-gradient(270deg, #FCEE85, #D1A918);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0 0 16px;
-  }
+  max-width: 1100px;
+  width: 100%;
+  padding: 40px;
+  margin: 40px auto;
+  border-radius: 12px;
+  font-size: 1.1rem;
+}
 
-  @media screen and (max-width: 768px) {
-    .vt-container .content {
-      flex-direction: column;
-    }
-    .vt-container .list {
-      width: 100%;
-      flex-direction: row;
-      justify-content: space-around;
-      padding-left: 0;
-      gap: 16px;
-    }
-    .vt-container .list label {
-      height: 60px;
-    }
-    .vt-container .text-content {
-      width: 100%;
-      margin: 20px 0 0;
-    }
-  
-    /* responsive font adjustments */
-    .timeline-header {
-      font-size: 2rem;
-    }
-    .tab-heading {
-      font-size: 1.5rem;
-    }
+.vt-container.light {
+  background: #ffffff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
 
-    .companyName {
-        font-size: 1.0rem;
-      }
-  }
-  
-  .companyName {
-    font-weight: 900;  /* or bold */
-  }
+.vt-container.dark {
+  background: #121111;
+  box-shadow: 0 5px 10px rgba(255, 255, 255, 0.4);
+}
 
-  .term-text {
-    font-size: 1.0rem;
-    color: #fff;
-    margin-top: -10px;
-     .term-gradient {
-      font-weight: 700;        
-      background: linear-gradient(270deg, #fddb4d, #f3ae2c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-  }
+.vt-container.light .timeline-header,
+.vt-container.light .tab-heading,
+.vt-container.light .text-content p {
+  color: #000000;
+}
 
-  /* make the “company – location” line responsive */
+.vt-container.dark .timeline-header,
+.vt-container.dark .tab-heading,
+.vt-container.dark .text-content p {
+  color: #ffffff;
+}
+
+
+/* =========================
+   TAB LAYOUT
+   ========================= */
+
+.vt-container .content {
+  display: flex;
+  align-items: flex-start;
+}
+
+.vt-container input[type="radio"] {
+  display: none !important;
+}
+
+.vt-container .list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-left: 8px;
+  gap: 26px;
+}
+
+.vt-container .list label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+  cursor: pointer;
+
+  opacity: 0.5;
+  filter: grayscale(100%);
+
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease,
+    transform 0.3s ease;
+}
+
+.vt-container .list label:hover {
+  opacity: 0.75;
+}
+
+
+/* =========================
+   LOGOS
+   ========================= */
+
+.vt-container .tab-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 12px;
+
+  -webkit-user-drag: none;
+  user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+
+/* =========================
+   ACTIVE TAB
+   ========================= */
+
+/* Tesla */
+#tesla:checked ~ .list .tesla {
+  transform: scale(1.2);
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* Owens */
+#owens:checked ~ .list .owens {
+  transform: scale(1.2);
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* ALMAG */
+#almag:checked ~ .list .almag {
+  transform: scale(1.2);
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* Vision */
+#vision:checked ~ .list .vision {
+  transform: scale(1.2);
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+
+/* =========================
+   EXPERIENCE TEXT
+   ========================= */
+
+.vt-container .text-content {
+  flex: 1;
+  margin-left: 80px;
+}
+
+.vt-container .text {
+  display: none;
+}
+
+/* Tesla */
+#tesla:checked ~ .text-content .tesla {
+  display: block;
+}
+
+/* Owens */
+#owens:checked ~ .text-content .owens {
+  display: block;
+}
+
+/* ALMAG */
+#almag:checked ~ .text-content .almag {
+  display: block;
+}
+
+/* Vision */
+#vision:checked ~ .text-content .vision {
+  display: block;
+}
+
+
+/* =========================
+   HEADINGS
+   ========================= */
+
+.timeline-header {
+  margin-bottom: 24px;
+  font-size: 2.5rem;
+}
+
+.tab-heading {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  background: linear-gradient(
+    270deg,
+    #00d2ff 0%,
+    #3a47d5 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin: 0 0 16px;
+}
+
+.companyName {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  background: linear-gradient(
+    270deg,
+    #fcee85,
+    #d1a918
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin: 0 0 16px;
+}
+
+
+/* =========================
+   COMPANY / LOCATION
+   ========================= */
+
 .term-text {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;         /* space between gradient and plain text */
-    font-size: 1.6rem;   /* desktop size */
-    margin: 0 0 16px;    /* adjust as needed */
-    color: inherit;      /* will pick up #000 or #fff from container */
-  }
-  
-  .term-text .term-gradient {
-    font-weight: 700;
-    background: linear-gradient(270deg, #fddb4d, #f3ae2c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  
-  /* shrink it down on phones */
-  @media (max-width: 768px) {
-    .term-text {
-      font-size: 1.1rem;  /* smaller on mobile */
-      gap: 0.25rem;       /* tighter gap */
-      margin-bottom: 12px;
-    }
-    .term-text .term-gradient {
-      font-size: inherit; /* match the .term-text size */
-    }
-  }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  font-size: 1.6rem;
+  margin: 0 0 16px;
+
+  color: inherit;
+}
+
+.term-text .term-gradient {
+  font-weight: 700;
+
+  background: linear-gradient(
+    270deg,
+    #fddb4d,
+    #f3ae2c
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
 
-  .chip {
-    color: rgb(39, 40, 34) !important;
-    background: linear-gradient(90deg, #fddb4d, #f3ae2c) !important;
-    font-size: 0.8rem !important;
-    height: 25px !important;
-  
-    span {
-        font-family: 'Courier Prime', monospace;
-        color: rgb(39, 40, 34);
-    }
-  
-    svg {
-        height: 15px !important;
-    }
+/* =========================
+   SKILL CHIPS
+   ========================= */
+
+.chip {
+  color: rgb(39, 40, 34) !important;
+
+  background: linear-gradient(
+    90deg,
+    #fddb4d,
+    #f3ae2c
+  ) !important;
+
+  font-size: 0.8rem !important;
+  height: 25px !important;
+
+  span {
+    font-family: "Courier Prime", monospace;
+    color: rgb(39, 40, 34);
+  }
+
+  svg {
+    height: 15px !important;
+  }
 }
 
 .flex-chips {
-    line-height: 2;
-    margin: 0.5;
+  line-height: 2;
+  margin: 0.5rem 0;
 
-    .chip-title {
-        color: white;
-        padding-right: 10px;
-    }
+  .chip-title {
+    padding-right: 10px;
+  }
+}
+
+.vt-container.dark .flex-chips .chip-title {
+  color: #ffffff;
+}
+
+.vt-container.light .flex-chips .chip-title {
+  color: #000000;
 }
 
 .flex-chips .MuiChip-root {
-    margin-right: 0.5em;
+  margin-right: 0.5em;
 }
 
 .flex-chips .MuiChip-outlined {
-    background-color: #e0e0e0;
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-        monospace;
+  background-color: #e0e0e0;
+
+  font-family:
+    source-code-pro,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Courier New",
+    monospace;
 }
 
 .flex-chips .MuiChip-outlined span {
-    color: rgb(39, 40, 34);
+  color: rgb(39, 40, 34);
+}
+
+
+/* =========================
+   MODE-SPECIFIC LOGO BORDER
+   ========================= */
+
+.light-mode .list .tab-logo {
+  border: 0 solid #000000;
+}
+
+.dark-mode .list .tab-logo {
+  border: 2px solid #ffffff;
+}
+
+.light-mode .chip:hover {
+  outline: 2px solid #000000 !important;
+}
+
+.dark-mode .chip:hover {
+  outline: 2px solid #ffffff !important;
+}
+
+
+/* Prevent image dragging */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media screen and (max-width: 768px) {
+
+  .vt-container {
+    padding: 25px;
+  }
+
+  .vt-container .content {
+    flex-direction: column;
+  }
+
+  .vt-container .list {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+
+    padding-left: 0;
+    gap: 12px;
+  }
+
+  .vt-container .list label {
+    height: 50px;
+  }
+
+  .vt-container .tab-logo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .vt-container .text-content {
+    width: 100%;
+    margin: 25px 0 0;
+  }
+
+  .timeline-header {
+    font-size: 2rem;
+  }
+
+  .tab-heading {
+    font-size: 1.1rem !important;
+  }
+
+  .companyName {
+    font-size: 1rem;
+  }
+
+  .term-text {
+    font-size: 1rem !important;
+    gap: 0.25rem;
+    margin-bottom: 10px;
+  }
+
+  .term-text .term-gradient {
+    font-size: inherit;
+  }
+
+  .date-text {
+    font-size: 0.85rem !important;
+    margin-bottom: 10px;
+  }
+
+  .vt-container .text-content .text p:not(.term-text) {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .chip {
+    font-size: 0.65rem !important;
+    height: 20px !important;
+    padding: 0 8px !important;
+
+    span {
+      font-size: 0.65rem !important;
+    }
+
+    svg {
+      height: 13px !important;
+    }
+  }
+
+  .flex-chips {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .flex-chips .MuiChip-root {
+    margin-right: 0.3em !important;
+  }
+}
+
+
+/* =========================
+   LARGE SCREENS
+   ========================= */
+
+@media screen and (min-width: 1440px) {
+
+  html {
+    font-size: 18px;
+  }
+
+  .vt-container {
+    max-width: 1400px;
+    padding: 60px;
+    font-size: 1.2rem;
+  }
+
+  .vt-container .tab-logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .vt-container .list label {
+    height: 62px;
+  }
+
+  .vt-container .list {
+    gap: 62px;
+    margin-top: 30px;
+  }
+
+  .timeline-header {
+    font-size: 3rem;
+  }
+
+  .tab-heading {
+    font-size: 2.5rem;
+  }
+
+  .companyName {
+    font-size: 2rem;
+  }
+
+  .term-text {
+    font-size: 1.8rem;
+  }
+
+  .chip {
+    font-size: 1rem !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+
+    svg {
+      height: 18px !important;
+    }
+  }
 }

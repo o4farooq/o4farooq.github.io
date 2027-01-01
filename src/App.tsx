@@ -30,10 +30,10 @@ function App() {
         <Main />
         <Expertise mode={mode} />
         <Timeline mode={mode} />
-        <Project />
+        <Project mode={mode}/>
         <Contact />
       </FadeIn>
-      <Footer />
+      <Footer mode={mode} />
     </div>
   );
 }

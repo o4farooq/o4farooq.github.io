@@ -1,179 +1,301 @@
+/*===============================
+  Layout
+===============================*/
 .skills-container {
-    padding: 5% 10%;
-    display: flex;
-    flex-direction: column;
-    text-align: left;
+  padding: 5% 10%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 
-    svg {
-        color: white;
-    }
+  svg { color: white; }
 }
-  
+
 .skills-container .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-gap: 50px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 50px;
 }
 
-.skill.current {
-    grid-column: 2 / 4;   /* start at col 2, end just before col 4 */
+.skill {
+  align-items: center;
+  text-align: left;
+
+  &.current {
+    grid-column: 2 / 4;
   }
 
-.skills-container .skills-grid .skill {
-    align-items: center;
-    text-align: left;
+  h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .term-text {
+    font-size: 1.9rem;
+    font-weight: 600;
+    margin-top: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .term-gradient {
+      font-weight: 700;
+      color: #f5b500;
+    }
+  }
+
+  .chip-title {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: white;
+    padding-right: 10px;
+  }
 }
-  
+
+/*===============================
+  Chip Styles
+===============================*/
 .chip {
-    color: rgb(39, 40, 34) !important;
-    background: linear-gradient(90deg, #fddb4d, #f3ae2c) !important;
-    font-size: 0.8rem !important;
-    height: 25px !important;
-  
-    span {
-        font-family: 'Courier Prime', monospace;
-        color: rgb(39, 40, 34);
-    }
-  
-    svg {
-        height: 15px !important;
-    }
+  color: rgb(39, 40, 34) !important;
+  background: linear-gradient(90deg, #fddb4d, #f3ae2c) !important;
+  font-size: 0.8rem !important;
+  height: 25px !important;
+
+  span {
+    font-family: 'Courier Prime', monospace;
+    color: rgb(39, 40, 34);
+  }
+
+  svg { height: 15px !important; }
+
+  &:hover {
+    outline: 2px solid currentColor !important;
+  }
 }
 
 .flex-chips {
-    line-height: 2;
-    margin: 0.5;
+  line-height: 2;
+  margin: 0.5em 0;
 
-    .chip-title {
-        color: white;
-        padding-right: 10px;
-    }
+  .MuiChip-root { margin-right: 0.5em; }
+  .MuiChip-outlined { background-color: #e0e0e0; }
+  .MuiChip-outlined span { color: rgb(39, 40, 34); }
 }
 
-.flex-chips .MuiChip-root {
-    margin-right: 0.5em;
+/*===============================
+  Text Modes
+===============================*/
+.light-mode { color: #000; }
+.dark-mode  { color: #fff; }
+
+/*===============================
+  Cyber Text
+===============================*/
+.cyber-text {
+  font-size: 2.0rem;
+  color: #fff;
+  margin-top: -10px;
+
+  .cyber-gradient {
+    font-weight: 700;
+    background: linear-gradient(90deg, #50caff, #0070f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
-.flex-chips .MuiChip-outlined {
-    background-color: #e0e0e0;
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-        monospace;
+/*===============================
+  Logo Slider
+===============================*/
+.logo-slider {
+  overflow: hidden;
+  width: 100%;
+  max-width: 900spx;
+  margin: 0 auto 1rem;
+  position: relative;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
 }
 
-.flex-chips .MuiChip-outlined span {
-    color: rgb(39, 40, 34);
+.logo-track {
+  display: flex;
+  width: fit-content;
+  animation: scroll 20s linear infinite;
 }
 
-@media screen {
-    @media (max-width: 768px) {
-        .skills-container {
-            display: block;
-            padding-left: 5%;
-            padding-right: 5%;
-        }
-    
-        .skills-container .skills-grid {
-            display: initial;
-        }
-        
-        .skills-container .skills-grid .skill {
-            padding-bottom: 5%;
-        }
-    }
+.logo-track img {
+  width: 75px;
+  height: 75px;
+  margin-right: 20px;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
 
-    @media (max-width: 567px) {
-        .skills {
-            font-size: 12px;
-        }
-    }
-}
-
-/* remove the fixed white */
-.term-text {
-    font-size: 1.6rem;
-    /* color: #fff; */         // ← delete this
-    margin-top: -10px;
-  
-    .term-gradient {
-      /* … */
-    }
-  }
-  
-  /* then, underpin all text off a CSS variable or inherit: */
-  .light-mode {
-    color: #000;
-  }
-  .dark-mode {
-    color: #fff;
-  }
-
-  .cyber-text {
-    font-size: 1.4rem;
-    color: #fff;
-    margin-top: -10px;
-     .cyber-gradient {
-      font-weight: 700;
-      background: linear-gradient(90deg, #50caff, #0070f3);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-  }
- 
-  .logo-slider {
-    overflow: hidden;
-    width: 100%;
-    max-width: 700px; // adjust as needed
-    margin: 0 auto;
-    padding: 1rem 0;
-    position: relative;
-     mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-  }
-   .logo-track {
-    display: flex;
-    width: fit-content;
-    animation: scroll 20s linear infinite;
-  }
- 
- 
-  .logo-track img {
-    width: 75px;
-    height: 75px;
-    margin-right: 20px;
-    border-radius: 2px;
-    transition: transform 0.3s ease;
-  }
- 
- 
-  .logo-track img.logo-ansys {
+  &.logo-ansys {
     width: 280px !important;
-    height: auto !important;
+    height: auto   !important;
     margin-right: 25px !important;
   }
-  
-  .logo-track img:hover {
-    transform: scale(1.1);
-  }
- 
- @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
+
+  &:hover { transform: scale(1.1); }
+}
+
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/*===============================
+  Logos
+===============================*/
+.waterloo-logo,
+.cybertruck-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+  object-fit: contain;
+}
+
+.waterloo-logo {
+  max-height: 110px;
+}
+
+.cybertruck-logo {
+  max-height: 130px;
+  margin: 0 auto 1rem;
+}
+
+/*===============================
+  Responsive
+===============================*/
+/* Tablet down */
+@media (max-width: 768px) {
+  .skills-container {
+    display: block;
+    padding: 0 5%;
   }
 
-  .logo {
-    border-radius: 2px;
+  .skills-container .skills-grid {
+    display: block;
   }
-  
-  .dark-logo {
-    width: 300px;
-    height: 70px;
+
+  .skills-container .skill {
+    padding-bottom: 5%;
   }
-  
-  .light-logo {
-    width: 500px;
-    height: 200px;
+
+  .skills-container .skill h3         { font-size: 1.4rem !important; }
+  .skills-container .skill .term-text { font-size: 1.6rem !important; }
+  .chip-title                          { font-size: 1rem !important; }
+  .chip                                { font-size: 0.7rem !important; height: 22px !important; padding: 0 10px !important; }
+}
+
+/* iPhone / small mobile only */
+@media only screen and (max-width: 414px) {
+  .cyber-text { font-size: 1.4rem !important; }
+  .waterloo-logo { max-width: 250px !important; }
+  .cybertruck-logo { max-height: 100px  !important; }
+}
+
+.skills-container .skill h3 {
+  white-space: nowrap;
+}
+
+.logo-slider {
+  margin: 1rem 0 0 0;   /* instead of “0 auto 1rem”, this pins it left */
+}
+
+.blue-term {
+  display: inline-block;          /* shrink to fit */
+  font-weight: bold;
+  line-height: 1;
+
+  /* gradient text */
+  background: linear-gradient(90deg,rgba(192, 97, 255, 1) 0%, rgba(29, 104, 253, 1) 50%, rgba(255, 189, 97, 1) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* default desktop size: between 4rem and 8rem */
+  font-size: clamp(1.8rem, 10vw, 2.8rem);
+  margin: 1rem 0;                 /* vertical breathing room */
+}
+
+/* tablet adjustment */
+@media (max-width: 768px) {
+  .blue-term {
+    font-size: clamp(4rem, 15vw, 6rem);
   }
+}
+
+/* phone adjustment */
+@media (max-width: 480px) {
+  .blue-term {
+    font-size: clamp(0.7rem, 25vw, 3.5rem);
+  }
+}
+
+/* Mobile font fix for Option and Honors */
+@media only screen and (max-width: 480px) {
+  .skills-container .skills-grid .skill .term-text {
+    font-size: 1.3rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .skills-container .skills-grid .skill .term-text .term-gradient {
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+  }
+}
+
+.italic-text {
+  font-style: italic; // only if italic is loaded
+}
+
+@media only screen and (max-width: 414px) {
+  /* Reduce heading sizes */
+  .education h1,
+  .awards h1,
+  .skills-container h1 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Reduce subheading or content font sizes */
+  .education p,
+  .awards p,
+  .skills-container .term-text,
+  .skills-container .chip-title {
+    font-size: 1rem !important;
+  }
+
+  /* Reduce skill chip size if not already done */
+  .chip {
+    font-size: 0.7rem !important;
+    height: 20px !important;
+    padding: 0 8px !important;
+  }
+}
+
+
+.mobile-break {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .mobile-break {
+    display: none !important;
+  }
+}
+
+
