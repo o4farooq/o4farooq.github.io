@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.30ebad84.css",
-    "main.js": "/static/js/main.2c1450df.js",
+    "main.css": "/static/css/main.47307881.css",
+    "main.js": "/static/js/main.20817348.js",
     "static/js/453.b05d8aa5.chunk.js": "/static/js/453.b05d8aa5.chunk.js",
     "static/media/IMG_3760.jpg": "/static/media/IMG_3760.19f6c266d2e4d1938d16.jpg",
     "static/media/IMG_3745.png": "/static/media/IMG_3745.80af5ba03e2aa4f1f56d.png",
@@ -17,7 +17,6 @@
     "static/media/slipring.jpeg": "/static/media/slipring.0e1ec699b352f80c2190.jpeg",
     "static/media/Real Model-2.png": "/static/media/Real Model-2.a1b0c926293142419845.png",
     "static/media/Visual-Studio-Logo-2019.png": "/static/media/Visual-Studio-Logo-2019.a0bfe7b8edcb75d89227.png",
-    "static/media/bg-light.png": "/static/media/bg-light.bac0efb485244a522981.png",
     "static/media/Screenshot 2025-08-23 at 4.33.49 PM.png": "/static/media/Screenshot 2025-08-23 at 4.33.49 PM.5aac29988ae3b8dcb8f2.png",
     "static/media/Screenshot 2025-08-14 at 7.49.54 PM.png": "/static/media/Screenshot 2025-08-14 at 7.49.54 PM.e2de5a060848ee3673c8.png",
     "static/media/andrew-kliatskyi-AlaGaRGKj8s-unsplash.jpg": "/static/media/andrew-kliatskyi-AlaGaRGKj8s-unsplash.460b19b789b8f9ca268d.jpg",
@@ -45,29 +44,33 @@
     "static/media/MatlabLogo.png": "/static/media/MatlabLogo.9fcb98eb6f153bbd66e8.png",
     "static/media/Screenshot 2025-08-20 at 2.41.36 PM.png": "/static/media/Screenshot 2025-08-20 at 2.41.36 PM.eca1546eac3f949004c1.png",
     "static/media/Screenshot 2025-08-20 at 2.14.14 PM.png": "/static/media/Screenshot 2025-08-20 at 2.14.14 PM.3f0bc0dbfdc5f2387b53.png",
-    "static/media/Tesla Logo.png": "/static/media/Tesla Logo.c0f043fc0094c7436fe1.png",
     "static/media/2r.jpeg": "/static/media/2r.82796a6bd303e3a956e6.jpeg",
     "static/media/IMG_3805.jpg": "/static/media/IMG_3805.a1cfe175a6061421cc9b.jpg",
     "static/media/IC++Logo.svg.png": "/static/media/IC++Logo.svg.904c659a2c4e76605892.png",
+    "static/media/archivo-latin-wdth-normal.woff2": "/static/media/archivo-latin-wdth-normal.ca391446df7b7cc23a87.woff2",
     "static/media/piano.png": "/static/media/piano.7d3efacf15eceb7c40e1.png",
+    "static/media/archivo-latin-ext-wdth-normal.woff2": "/static/media/archivo-latin-ext-wdth-normal.74cdc7dd29e4c6359f83.woff2",
     "static/media/Screenshot 2025-08-14 at 7.59.43 PM.png": "/static/media/Screenshot 2025-08-14 at 7.59.43 PM.0bbf67650df84ad4bf57.png",
     "static/media/SolidWorks-Logo.png": "/static/media/SolidWorks-Logo.63c89d740fd13b3fce5e.png",
-    "static/media/owensLogo.png": "/static/media/owensLogo.c1e22f8550b26a8e1843.png",
     "static/media/autoLogo.svg.png": "/static/media/autoLogo.svg.86e473fd7f0a54a1864c.png",
-    "static/media/VISION_Visuel-Post-Windoor-2023_V3.jpg": "/static/media/VISION_Visuel-Post-Windoor-2023_V3.11f116039b65822e3bfd.jpg",
+    "static/media/archivo-vietnamese-wdth-normal.woff2": "/static/media/archivo-vietnamese-wdth-normal.a4de8fe4a3a741199ed0.woff2",
     "static/media/ANSLogo.png": "/static/media/ANSLogo.8446ce72d68e50bf92c3.png",
     "static/media/waterloo.png": "/static/media/waterloo.1b532f1b077223ad0026.png",
+    "static/media/tab-owens.png": "/static/media/tab-owens.fe239a8ae6f5d83c0616.png",
     "static/media/UniversityOfWaterloo_logo_horiz_rgb.png": "/static/media/UniversityOfWaterloo_logo_horiz_rgb.5d316cc70db4b84b094d.png",
+    "static/media/archivo-extra-wdth-normal.woff2": "/static/media/archivo-extra-wdth-normal.56875f7fbd858e45607f.woff2",
+    "static/media/tab-vision.jpg": "/static/media/tab-vision.1b83fa8c9a17fda2da7b.jpg",
     "static/media/ANSYSLogo.png": "/static/media/ANSYSLogo.a4276597bc7f06ceee4f.png",
+    "static/media/tab-tesla.png": "/static/media/tab-tesla.6eb03ce8ffe961b3bfc7.png",
     "static/media/fusionLogo.png": "/static/media/fusionLogo.a4c8a909b0b6bf80b287.png",
     "static/media/almagLogo.webp": "/static/media/almagLogo.d46ab3f73c075eea849e.webp",
     "index.html": "/index.html",
-    "main.30ebad84.css.map": "/static/css/main.30ebad84.css.map",
-    "main.2c1450df.js.map": "/static/js/main.2c1450df.js.map",
+    "main.47307881.css.map": "/static/css/main.47307881.css.map",
+    "main.20817348.js.map": "/static/js/main.20817348.js.map",
     "453.b05d8aa5.chunk.js.map": "/static/js/453.b05d8aa5.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.30ebad84.css",
-    "static/js/main.2c1450df.js"
+    "static/css/main.47307881.css",
+    "static/js/main.20817348.js"
   ]
 }
