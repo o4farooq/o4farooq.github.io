@@ -1,0 +1,70 @@
+/* Sits in the empty page margin on wide screens, so it never covers content. */
+.scroll-gear {
+  --gear: 56px;
+
+  position: fixed;
+  right: max(14px, calc((var(--gutter) - var(--gear)) / 2));
+  bottom: 22px;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: var(--gear);
+  height: var(--gear);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--page) 74%, transparent 76%);
+  color: var(--gear-gold, var(--accent));
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.6);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.3s;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  svg {
+    grid-area: 1 / 1;
+  }
+
+  > svg:first-child {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .MuiSvgIcon-root {
+    font-size: 18px;
+  }
+}
+
+@media (hover: hover) {
+  .scroll-gear.visible:hover {
+    transform: scale(1.1);
+  }
+}
+
+.light-mode .scroll-gear {
+  --gear-gold: #1f5fd6;
+}
+
+/* No margin to sit in here, so leave room for it under the contact buttons. */
+@media (max-width: 1240px) {
+  .scroll-gear {
+    --gear: 50px;
+  }
+
+  footer.page-section {
+    padding-bottom: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-gear {
+    transition: none;
+  }
+}

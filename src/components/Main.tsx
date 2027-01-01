@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import '../assets/styles/Main.scss';
+import GearIcon from './GearIcon';
 
 function Main() {
   const scrollToProjects = () => {
@@ -66,9 +67,10 @@ function Main() {
 
             <div className="action-buttons">
               <button className="btn projects-btn" onClick={scrollToProjects}>
-                My Projects
+                <GearIcon className="btn-gear" />
+                Projects
               </button>
-              <a className="btn resume-btn" href="/Omer Summer 2026 Resume.pdf" target="_blank" rel="noreferrer">
+              <a className="btn resume-btn" href="/Omer Fall 2027 Resume.pdf" target="_blank" rel="noreferrer">
                 <DescriptionOutlinedIcon /> Resume
               </a>
             </div>

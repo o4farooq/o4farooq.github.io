@@ -14,7 +14,7 @@ footer.page-section {
   gap: 14px;
   min-height: clamp(76px, 9vw, 128px);
   padding: 0 clamp(20px, 2.5vw, 36px);
-  border: 1px solid var(--line);
+  border: var(--box-width) solid var(--box-line);
   border-radius: 12px;
   font-size: clamp(1.15rem, 2vw, 1.6rem);
   font-weight: 600;
@@ -27,7 +27,7 @@ footer.page-section {
   }
 
   &:hover {
-    border-color: var(--accent);
+    border-color: var(--edge);
     background-color: var(--accent);
     color: var(--on-accent);
 

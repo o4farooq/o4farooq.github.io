@@ -2,12 +2,15 @@
 
 import React from "react";
 import Chip from "@mui/material/Chip";
+import HomeIcon from "@mui/icons-material/HomeOutlined";
+import CalendarIcon from "@mui/icons-material/CalendarMonthOutlined";
 
 import teslaLogo from "../assets/images/tab-tesla.png";
 import owensLogo from "../assets/images/tab-owens.png";
 import almagLogo from "../assets/images/almagLogo.webp";
 import visionLogo from "../assets/images/tab-vision.jpg";
 
+import SectionTitle from "./SectionTitle";
 import "../assets/styles/Timeline.scss";
 
 interface TimelineProps {
@@ -15,17 +18,16 @@ interface TimelineProps {
 }
 
 const labelsTesla = [
-  "AutoCAD",
-  "DFM",
+  "CATIA V6",
   "GD&T",
-  "Lean Six Sigma",
+  "RCA",
 ];
 
 const labelsOwens = [
+  "SolidWorks",
   "AutoCAD",
   "DFM",
   "GD&T",
-  "Lean Six Sigma",
 ];
 
 const labelsAlmag = [
@@ -46,9 +48,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
     <div id="history" className="page-section">
       <div>
 
-        <h1 className="section-title">
-          Experience
-        </h1>
+        <SectionTitle>Experience</SectionTitle>
 
         <div className={`vt-container panel ${mode}`}>
           <div className="content">
@@ -150,32 +150,32 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
               <div className="tesla text">
 
                 <h1 className="tab-heading">
-                  Mechanical Engineering Intern
+                  Mechanical Design Engineering Intern
                 </h1>
 
                 <p className="term-text">
                   <span className="term-gradient">
                     TESLA
                   </span>
-                  {" "}• Austin, TX
+                  {" "}<span className="term-place"><HomeIcon className="meta-icon" />Austin, TX</span>
                 </p>
 
                 <p className="date-text">
-                  <strong>Date:</strong> August 2026 – December 2026
+                  <CalendarIcon className="meta-icon" />
+                  <span><strong>Date:</strong> September 2026 – December 2026</span>
                 </p>
 
-                {/* Temporary filler text */}
                 <p>
-                • Review 3D CAD models to determine structural collision repair feasibility
+                • Reviewed 3D CAD models to determine structural collision repair feasibility
                 </p>
                 <p>
-                • Develop and present structural collision repair procedures for approval
+                • Developed and presented structural collision repair procedures for approval
                 </p>
                 <p>
-                • Design service parts in CAD and produce detailed 2D drawings
+                • Designed service parts in CAD and produced detailed 2D drawings
                 </p>
                 <p>
-                • Perform hands-on testing, validation, and root cause investigations
+                • Performed hands-on testing, validation, and root cause investigations
                 </p>
 
                 <div className="flex-chips">
@@ -200,38 +200,35 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
               <div className="owens text">
 
                 <h1 className="tab-heading">
-                  Mechanical Engineering Intern
+                  Mechanical Design Engineering Intern
                 </h1>
 
                 <p className="term-text">
                   <span className="term-gradient">
                     Owens Corning
                   </span>
-                  {" "}• Toronto, ON
+                  {" "}<span className="term-place"><HomeIcon className="meta-icon" />Toronto, ON</span>
                 </p>
 
                 <p className="date-text">
-                  <strong>Date:</strong> January 2026 – April 2026
+                  <CalendarIcon className="meta-icon" />
+                  <span><strong>Date:</strong> January 2026 – April 2026</span>
                 </p>
 
                 <p>
-                  • Expected to support mechanical design projects by designing
-                  various components
+                  • Designed 4 production jigs in Autodesk Inventor using GD&T
                 </p>
 
                 <p>
-                  • Producing CAD models, and assisting engineering with RCA and
-                  PFMEA methodologies
+                  • Drove aluminum fabrication of the jigs and verified fit-up
                 </p>
 
                 <p>
-                  • Used a Bambu Lab Carbon X1 printer to fabricate prototypes
-                  for testing purposes
+                  • Added a cut-guiding fixture, raising Cpk from 1.02 to 1.38 and cutting scrap by 18%
                 </p>
 
                 <p>
-                  • Produced 3D models in AutoDesk Inventor while integrating
-                  DFM practices
+                  • Produced 40+ AutoCAD Electrical schematics with PLCs, I/O, E-stops, and relays
                 </p>
 
                 <div className="flex-chips">
@@ -263,11 +260,12 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
                   <span className="term-gradient">
                     ALMAG Aluminum
                   </span>
-                  {" "}• Brampton, ON
+                  {" "}<span className="term-place"><HomeIcon className="meta-icon" />Brampton, ON</span>
                 </p>
 
                 <p className="date-text">
-                  <strong>Date:</strong> May 2025 – August 2025
+                  <CalendarIcon className="meta-icon" />
+                  <span><strong>Date:</strong> May 2025 – August 2025</span>
                 </p>
 
                 <p>
@@ -312,18 +310,19 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
               <div className="vision text">
 
                 <h1 className="tab-heading">
-                  Mechanical Engineering Intern
+                  Mechanical Design Engineering Intern
                 </h1>
 
                 <p className="term-text">
                   <span className="term-gradient">
                     Vision Extrusions
                   </span>
-                  {" "}• Toronto, ON
+                  {" "}<span className="term-place"><HomeIcon className="meta-icon" />Toronto, ON</span>
                 </p>
 
                 <p className="date-text">
-                  <strong>Date:</strong> January 2024 – April 2024
+                  <CalendarIcon className="meta-icon" />
+                  <span><strong>Date:</strong> January 2024 – April 2024</span>
                 </p>
 
                 <p>

@@ -1,3 +1,37 @@
+/* One-liner under "About Me". Slides in just after the title. */
+.about-line {
+  margin: calc(-1 * clamp(8px, 1.6vw, 26px)) 0 clamp(28px, 3.4vw, 48px);
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-stretch: 104%;
+  font-weight: 560;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease 0.35s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+
+  .section-title.shown + & {
+    opacity: 1;
+    transform: none;
+  }
+
+  .aside {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .quote {
+    background: var(--gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 560;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
 /* Education fills the left side, with Awards and Skills stacked beside it. */
 .skills-grid {
   display: grid;
@@ -15,12 +49,22 @@
   min-width: 0;
   padding: var(--tile-pad);
 
+  /* Boxes rise into place (see Expertise.tsx). */
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.6s ease 0.1s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
+
+  &.shown {
+    opacity: 1;
+    transform: none;
+  }
+
   /* Gold gradient text, sized to the words so the full blend shows. */
   h1,
   .award,
   .detail-value {
     width: fit-content;
-    background: var(--gold);
+    background: var(--gold-bright);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -32,6 +76,18 @@
     font-stretch: 112%;
     font-weight: 640;
     line-height: 1.2;
+  }
+
+  .tile-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1vw, 14px);
+  }
+
+  .tile-head .meta-icon {
+    width: clamp(40px, 3.2vw, 46px);
+    height: clamp(40px, 3.2vw, 46px);
+    padding: 8px;
   }
 }
 
@@ -52,12 +108,36 @@
     text-wrap: balance;
   }
 
+  /* Same gold line as the section titles, drawn just after "About Me". */
+  .underlined {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.2em;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--gold-bright);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.7s;
+    }
+  }
+
+  .section-title.shown ~ .skills-grid & .underlined::after {
+    transform: none;
+  }
+
   /* Runs edge to edge along the bottom of the panel. */
   .details {
     display: grid;
     grid-template-columns: auto 1fr;
     margin: 0 calc(-1 * var(--tile-pad)) calc(-1 * var(--tile-pad));
-    border-top: 1px solid var(--line);
+    border-top: var(--box-width) solid var(--gold-line);
   }
 
   .detail-text {
@@ -72,12 +152,25 @@
 
     + .detail-text {
       padding-inline: clamp(20px, 2vw, 32px);
-      border-left: 1px solid var(--line);
+      border-left: var(--box-width) solid var(--gold-line);
     }
   }
 
   .detail-value {
     font-weight: 600;
+  }
+
+  .detail-text:not(.term) .detail-value {
+    background-image: var(--gold);
+  }
+
+  .term {
+    justify-content: center;
+    padding-block: 12px;
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 }
 
@@ -91,8 +184,21 @@
 /*===============================
   Awards
 ===============================*/
+/* Deeper orange on white, so the last letters stay readable. */
+.light-mode .awards {
+  --award-end: #d97800;
+  --award-shine: rgba(255, 255, 255, 0.75);
+}
+
 .awards {
+  /* The scholarship keeps its own colours, in both modes. */
   .award {
+    background-image:
+      linear-gradient(105deg, transparent 42%, var(--award-shine, #ffffff) 50%, transparent 58%),
+      linear-gradient(90deg, #c061ff, #1d68fd 50%, var(--award-end, #ffbd61));
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 250% 100%, 100% 100%;
     margin: clamp(20px, 2.2vw, 32px) 0 0;
     font-size: clamp(1.2rem, 2.75vw, 3rem);
     font-stretch: 104%;
@@ -100,19 +206,15 @@
     line-height: 1.2;
     letter-spacing: -0.03em;
   }
+}
 
-  .medal {
-    position: absolute;
-    top: calc(var(--tile-pad) - 14px);
-    right: calc(var(--tile-pad) - 8px);
-    width: 52px;
-    height: 52px;
-    padding: 11px;
-    border: 1px solid var(--gold-line);
-    border-radius: 50%;
-    background: var(--gold-tint);
-    color: var(--accent-text);
-  }
+/* One sweep of light, just after the box has risen. */
+.awards.shown .award {
+  animation: awardShine 1.3s ease-in-out 1s backwards;
+}
+
+@keyframes awardShine {
+  from { background-position: 100% 0, 0 0; }
 }
 
 /*===============================
@@ -128,11 +230,6 @@
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-
-  /* Hold still while someone is looking at a logo. */
-  &:hover .logo-track {
-    animation-play-state: paused;
-  }
 }
 
 .logo-track {
@@ -149,7 +246,7 @@
   width: 96px;
   height: 96px;
   margin-right: 14px;
-  border: 1px solid var(--line);
+  border: var(--box-width) solid var(--box-line);
   border-radius: 16px;
   background: var(--tile);
   transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -162,23 +259,33 @@
     width: 56px;
     height: 56px;
     object-fit: contain;
+    transition: transform 0.2s ease;
   }
 
   &.wide img {
     width: 160px;
   }
-}
 
-@media (hover: hover) {
-  .logo-tile:hover {
-    border-color: var(--accent);
-    background: var(--gold-tint);
+  /* The logo under the mouse (set in Expertise.tsx). */
+  &.lit {
+    border-color: var(--edge);
+    background: var(--gold-spot);
+
+    img {
+      transform: scale(1.08);
+    }
   }
 }
 
 /* The track holds four identical sets, so half of it is a seamless loop. */
 @keyframes logoScroll {
   to { transform: translateX(-50%); }
+}
+
+@media (max-width: 880px) {
+  .about-line .aside {
+    display: block;
+  }
 }
 
 @media (max-width: 768px) {
@@ -221,13 +328,32 @@
 
     .detail-text + .detail-text {
       padding-inline: var(--tile-pad);
-      border-top: 1px solid var(--line);
+      border-top: var(--box-width) solid var(--gold-line);
       border-left: 0;
+    }
+
+    .term {
+      justify-content: flex-start;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .about-line,
+  .skill,
+  .education .underlined::after {
+    transition: none;
+  }
+
+  .skill {
+    opacity: 1;
+    transform: none;
+  }
+
+  .awards.shown .award {
+    animation: none;
+  }
+
   .logo-slider {
     overflow-x: auto;
   }

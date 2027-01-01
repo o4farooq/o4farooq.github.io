@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import waterlooDark from '../assets/images/UniversityOfWaterloo_logo_horiz_rgb.png';
 import waterlooLight from '../assets/images/waterloo.png';
 
@@ -14,8 +14,11 @@ import ansysDark  from '../assets/images/ANSYSLogo.png';
 import fusionLogo from '../assets/images/fusionLogo.png';
 import visualLogo from '../assets/images/Visual-Studio-Logo-2019.png';
 
+import SchoolIcon from '@mui/icons-material/SchoolOutlined';
 import MedalIcon from '@mui/icons-material/WorkspacePremiumOutlined';
+import ToolsIcon from '@mui/icons-material/ConstructionOutlined';
 import Chip from '@mui/material/Chip';
+import SectionTitle from './SectionTitle';
 import '../assets/styles/Expertise.scss';
 
 const labelsFirst = [
@@ -24,16 +27,103 @@ const labelsFirst = [
   "Thermodynamics"
 ];
 
+/* Lights up whichever logo is under the mouse. The logos keep moving, so this
+   checks every frame instead of relying on :hover, which can lag behind when
+   the mouse is still. */
+function useLogoHighlight() {
+  const slider = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = slider.current;
+    if (!el) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    let lit: Element | null = null;
+
+    const light = (tile: Element | null) => {
+      if (tile === lit) return;
+      lit?.classList.remove("lit");
+      tile?.classList.add("lit");
+      lit = tile;
+    };
+    const follow = () => {
+      const tile = document.elementFromPoint(x, y)?.closest(".logo-tile") ?? null;
+      light(tile && el.contains(tile) ? tile : null);
+      frame = requestAnimationFrame(follow);
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      x = e.clientX;
+      y = e.clientY;
+      if (!frame) follow();
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      light(null);
+    };
+
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", stop);
+    return () => {
+      stop();
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", stop);
+    };
+  }, []);
+
+  return slider;
+}
+
+/* The boxes rise together the first time any of them scrolls into view. On
+   phones they are stacked, so each one rises when it is reached. */
+function useRise() {
+  const grid = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!grid.current) return;
+    const boxes = Array.from(grid.current.children);
+    const stacked = window.matchMedia("(max-width: 768px)");
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        (stacked.matches ? [entry.target] : boxes).forEach(box => {
+          box.classList.add("shown");
+          observer.unobserve(box);
+        });
+      }),
+      { threshold: 0.2 }
+    );
+    boxes.forEach(box => observer.observe(box));
+    return () => observer.disconnect();
+  }, []);
+
+  return grid;
+}
+
 function Expertise({ mode }: { mode: string }) {
+  const logoSlider = useLogoHighlight();
+  const grid = useRise();
   const waterlooLogo = mode === "dark" ? waterlooLight : waterlooDark;
   const ansysLogo    = mode === "dark" ? ansysLight    : ansysDark;
 
   return (
     <div className="page-section" id="expertise">
-      <div className="skills-grid">
+      <SectionTitle>About Me</SectionTitle>
+      <p className="about-line">
+        Waterloo Mechanical Engineering.{" "}
+        <span className="aside">
+          Fluent in CAD, GD&amp;T and <span className="quote">“it worked in SolidWorks.”</span>
+        </span>
+      </p>
+      <div className="skills-grid" ref={grid}>
         {/* Education */}
         <div className="skill panel education">
-          <h1>EDUCATION</h1>
+          <div className="tile-head">
+            <SchoolIcon className="meta-icon" />
+            <h1>EDUCATION</h1>
+          </div>
 
           <img
             className="waterloo-logo"
@@ -43,14 +133,13 @@ function Expertise({ mode }: { mode: string }) {
             onDragStart={e => e.preventDefault()}
           />
 
-          <h3>BASc in Mechanical Engineering</h3>
+          <h3>BASc in <span className="underlined">Mechanical Engineering</span></h3>
 
           <div className="details">
             <p className="detail-text">
               <span className="detail-value">Mechatronics Specialization</span>
             </p>
-            <p className="detail-text">
-              Current:
+            <p className="detail-text term">
               <span className="detail-value">Term 3A</span>
             </p>
           </div>
@@ -58,16 +147,21 @@ function Expertise({ mode }: { mode: string }) {
 
         {/* Awards */}
         <div className="skill panel awards">
-          <MedalIcon className="medal" />
-          <h1>AWARDS</h1>
+          <div className="tile-head">
+            <MedalIcon className="meta-icon" />
+            <h1>AWARDS</h1>
+          </div>
           <p className="award">President's Scholarship</p>
         </div>
 
         {/* Skills */}
         <div className="skill panel skills">
-          <h1>SKILLS</h1>
+          <div className="tile-head">
+            <ToolsIcon className="meta-icon" />
+            <h1>SKILLS</h1>
+          </div>
 
-          <div className="logo-slider">
+          <div className="logo-slider" ref={logoSlider}>
             <div className="logo-track">
               {[...Array(4)].map((_, i) => (
                 <React.Fragment key={i}>

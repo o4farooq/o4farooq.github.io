@@ -1,6 +1,20 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import Chip from '@mui/material/Chip';
+import SectionTitle from './SectionTitle';
+import { morph } from './morph';
+import { glide } from './glide';
+import PrevIcon from '@mui/icons-material/ArrowBack';
+import NextIcon from '@mui/icons-material/ArrowForward';
 import ArrowIcon from '@mui/icons-material/ArrowOutward';
+import RoleIcon from '@mui/icons-material/PersonOutlined';
+import DateIcon from '@mui/icons-material/CalendarMonthOutlined';
+import SkillsIcon from '@mui/icons-material/BuildOutlined';
+import StepsIcon from '@mui/icons-material/PsychologyOutlined';
+import PartsIcon from '@mui/icons-material/SettingsOutlined';
+import CodeIcon from '@mui/icons-material/CodeOutlined';
+import DoneIcon from '@mui/icons-material/Check';
+import SizeIcon from '@mui/icons-material/StraightenOutlined';
+import AppleIcon from '@mui/icons-material/Apple';
 import thumb1 from '../assets/images/piano.png';
 import thumb2 from '../assets/images/engLogo.png';
 import thumb3 from '../assets/images/Screenshot 2025-08-14 at 9.13.47 PM.png';
@@ -88,13 +102,13 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <br />
-            <h2>🧠 How It Works</h2>
-            <div style={{ marginLeft: '20px' }}>
-              <p>1. Start-Up & Arm Calibration</p>
-              <p>2. Color Sheet Music Detection</p>
-              <p>3. Matching Notes to Angles & Timing</p>
-              <p>4. Arm Movement & Key Press Execution</p>
-              <p>5. Repeat Until End of Song Detected</p>
+            <h2 className="with-icon"><StepsIcon className="meta-icon" />How It Works</h2>
+            <div className="steps">
+              <div className="step"><p>1. Start-Up & Arm Calibration</p></div>
+              <div className="step"><p>2. Color Sheet Music Detection</p></div>
+              <div className="step"><p>3. Matching Notes to Angles & Timing</p></div>
+              <div className="step"><p>4. Arm Movement & Key Press Execution</p></div>
+              <div className="step"><p>5. Repeat Until End of Song Detected</p></div>
             </div>
           </>
         )
@@ -103,7 +117,7 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <details className="subsection">
-              <summary><strong>⚙️ Mechanical Components</strong></summary>
+              <summary><strong className="with-icon"><PartsIcon className="meta-icon" />Mechanical Components</strong></summary>
               <p><strong>1. Finger Mechanism Design</strong></p>
               <p>
               Each robotic finger uses a 4-bar linkage with a geared motor to strike the keys accurately. The design ensures downward motion is linear and force is evenly distributed onto the piano keys.              </p>
@@ -150,7 +164,7 @@ const projects: ProjectData[] = [
               With everything in place, the colour-coded sheet music is gradually rolled in as the motor spins to ensure each colour combination is read and stored in the database.</p>
             </details>
             <details className="subsection">
-              <summary><strong>💻 Software Programming</strong></summary>
+              <summary><strong className="with-icon"><CodeIcon className="meta-icon" />Software Programming</strong></summary>
               <p><strong>1. Color Sensor Decoding</strong></p>
               <p>
               To interpret the sheet music, sensor readings are stored in two arrays (colour1 and colour2) and compared to predefined color combinations that correspond to specific notes.              </p>
@@ -188,7 +202,7 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <br />
-            <h2>✅ Finished Product</h2>
+            <h2 className="with-icon"><DoneIcon className="meta-icon" />Finished Product</h2>
             <p>
               With all components working in harmony, the piano bot delivered a 92% note accuracy across 10 trials of 70 notes each, bringing the project to life through precision and rhythm. </p>
               <video controls style={{ textAlign: 'center', maxWidth: '90%', marginTop: '10px' }}>
@@ -221,20 +235,20 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <br />
-            <h2>🧠 How It Works</h2>
-            <div style={{ marginLeft: '20px' }}>
-              <strong><p>1. Power & Initialization</p></strong>
-              <p>	•	Switch ON; Arduino powers up, sets 30s timer, and activates the Nema stepper motor</p>
-              <strong><p>2. Wheel Rotation  </p></strong>
-              <p>	•	Motor drives small gear → large gear → target wheel; wheel spins on a bearing for smooth motion</p>
-              <strong><p>3. Sensor Detection </p></strong>
-              <p>	•	Button sensors behind targets detect hits and send signals via a slip ring to the Arduino</p>
-              <strong><p>4. Software Control</p></strong>
+            <h2 className="with-icon"><StepsIcon className="meta-icon" />How It Works</h2>
+            <div className="steps">
+              <div className="step"><strong><p>1. Power & Initialization</p></strong>
+              <p>	•	Switch ON; Arduino powers up, sets 30s timer, and activates the Nema stepper motor</p></div>
+              <div className="step"><strong><p>2. Wheel Rotation  </p></strong>
+              <p>	•	Motor drives small gear → large gear → target wheel; wheel spins on a bearing for smooth motion</p></div>
+              <div className="step"><strong><p>3. Sensor Detection </p></strong>
+              <p>	•	Button sensors behind targets detect hits and send signals via a slip ring to the Arduino</p></div>
+              <div className="step"><strong><p>4. Software Control</p></strong>
               <p>	•	Arduino tracks hits, adjusts speed randomly, and stops when either all 5 targets are hit or 30s expires
-              </p>
-              <strong><p>5.  Game Feedback</p></strong>
+              </p></div>
+              <div className="step"><strong><p>5.  Game Feedback</p></strong>
               <p>		•	Arduino processes data to manage speed changes; planned upgrades include lights, sounds, and countdown display
-              </p>
+              </p></div>
             </div>
           </>
         )
@@ -243,7 +257,7 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <details className="subsection">
-            <summary><strong>⚙️ Mechanical Components</strong></summary>
+            <summary><strong className="with-icon"><PartsIcon className="meta-icon" />Mechanical Components</strong></summary>
               <p><strong>1. 3D Fabrication </strong></p>
               <p>
               The gear system and the target wheel were both designed in SolidWorks and fabricated using laser cutting and 3D printing.              </p>
@@ -273,7 +287,7 @@ const projects: ProjectData[] = [
               </div>
             </details>
             <details className="subsection">
-              <summary><strong>💻 Software Programming</strong></summary>
+              <summary><strong className="with-icon"><CodeIcon className="meta-icon" />Software Programming</strong></summary>
               <p><strong>1. UNO R4 WiFi Board  </strong></p>
               <p>
               The Arduino Uno R4 WiFi board was used to control the toy’s motor, sensors, and game logic. It was connected to a breadboard, with the five target sensors wired to individual digital pins.       </p>
@@ -314,13 +328,13 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <br />
-            <h2>✏️ Dimensions </h2>
+            <h2 className="with-icon"><SizeIcon className="meta-icon" />Dimensions</h2>
             <p>	This comparison highlights how the SolidWorks model dimensions were matched exactly to the real iPhone 13 Pro Max specifications. The recreated design mirrors the actual device with precise measurements. </p>
             <div style={{ textAlign: 'center' }}>
                 <img src= {pic39} alt="Tesla G-code Preview" style={{ maxWidth: '70%', height: 'auto' }} />
               </div>
 
-            <h2>🍎 Aesthetics </h2>
+            <h2 className="with-icon"><AppleIcon className="meta-icon" />Aesthetics</h2>
             <div style={{ marginLeft: '0px' }}>
             <p>	I focused heavily on the aesthetics to replicate Apple’s signature design language, ensuring the model captured the premium look that defines the iPhone.</p>
             <div style={{ textAlign: 'center' }}>
@@ -347,7 +361,7 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <br />
-            <h2>✅ Final Product</h2>
+            <h2 className="with-icon"><DoneIcon className="meta-icon" />Final Product</h2>
             <p>
             The finished product seamlessly integrates all design elements and precise detailing, resulting in a 1:1 replica of the iPhone 13 Pro Max with an exact match in dimensions, proportions, and aesthetics.</p>
               <video controls style={{ textAlign: 'center', maxWidth: '90%', marginTop: '10px' }}>
@@ -407,7 +421,7 @@ const projects: ProjectData[] = [
         img: pic2,
       },
       {
-        custom: <h3>🧠 Build Process</h3>
+        custom: <h3 className="with-icon"><StepsIcon className="meta-icon" />Build Process</h3>
       },
       {
         custom: (
@@ -473,7 +487,7 @@ const projects: ProjectData[] = [
         custom: (
           <>
             <br />
-            <h2>✅ Finished Product</h2>
+            <h2 className="with-icon"><DoneIcon className="meta-icon" />Finished Product</h2>
             <p>
                 When the program ended, I cleaned the sawdust, sanded the part for a smooth surface and enhanced visual contrast for a clean, professional look!               </p>
               <div style={{ textAlign: 'center' }}>
@@ -490,54 +504,106 @@ const projects: ProjectData[] = [
   }
 ];
 
+/* Leaves a copy of the current project on screen just long enough to slide out
+   while the next one slides in. */
+function slideAway(modal: HTMLElement, step: number) {
+  const card = modal.querySelector<HTMLElement>('.modal-card');
+  if (!card || !card.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  modal.querySelectorAll('.modal-leaving').forEach(old => old.remove());
+  const { offsetLeft, offsetTop, offsetWidth, offsetHeight, scrollTop } = card;
+  const copy = card.cloneNode(true) as HTMLElement;
+  copy.classList.remove('from-left', 'from-right');
+  copy.classList.add('modal-leaving');
+  copy.setAttribute('aria-hidden', 'true');
+  copy.removeAttribute('role');
+  copy.style.left = `${offsetLeft}px`;
+  copy.style.top = `${offsetTop}px`;
+  copy.style.width = `${offsetWidth}px`;
+  copy.style.height = `${offsetHeight}px`;
+  modal.appendChild(copy);
+  copy.scrollTop = scrollTop;
+  copy.animate(
+    { transform: ['none', `translateX(${step > 0 ? -100 : 100}vw)`] },
+    { duration: 420, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+  );
+  window.setTimeout(() => copy.remove(), 420);
+}
+
 export default function Project({ mode }: { mode: 'light' | 'dark' }) {
   const [selected, setSelected] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (selected !== null) {
-      const scrollY = window.scrollY;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.width = "100%";
-      document.body.style.overflowY = "hidden";
-      document.body.setAttribute("data-scroll", scrollY.toString());
-    } else {
-      const scrollY = document.body.getAttribute("data-scroll");
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      document.body.style.overflowY = "";
-  
-      if (scrollY) {
-        setTimeout(() => {
-          window.scrollTo(0, parseInt(scrollY));
-        }, 0);
-      }
-  
-      document.body.removeAttribute("data-scroll");
-    }
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const modal = useRef<HTMLDivElement>(null);
+  const openedFrom = useRef(0);
+  const closing = useRef(false);
+  const [slide, setSlide] = useState('');
+
+  const isOpen = selected !== null;
+  const open = (i: number) => {
+    openedFrom.current = i;
+    setSlide('');
+    setSelected(i);
+  };
+  const flip = (step: number) => {
+    if (closing.current) return;
+    if (modal.current) slideAway(modal.current, step);
+    setSlide(step > 0 ? 'from-right' : 'from-left');
+    setSelected(i => (i === null ? i : (i + step + projects.length) % projects.length));
+  };
+  const close = useCallback(() => {
+    if (closing.current || selected === null || !modal.current) return;
+    closing.current = true;
+    window.setTimeout(() => {
+      closing.current = false;
+      setSelected(null);
+    }, morph(cards.current[selected], modal.current, false));
   }, [selected]);
 
+  // Holds the page still behind the pop-up and puts it back exactly afterwards.
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const scrollY = window.scrollY;
+    const { style } = document.body;
+    style.position = "fixed";
+    style.top = `-${scrollY}px`;
+    style.width = "100%";
+    style.overflowY = "hidden";
+    document.body.setAttribute("data-scroll", `${scrollY}`);
+
+    if (modal.current) morph(cards.current[openedFrom.current], modal.current, true);
+
+    return () => {
+      style.position = "";
+      style.top = "";
+      style.width = "";
+      style.overflowY = "";
+      window.scrollTo(0, scrollY);
+      document.body.removeAttribute("data-scroll");
+    };
+  }, [isOpen]);
+
   useEffect(() => {
-    if (selected === null) return;
+    if (!isOpen) return;
     const closeOnEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
+      if (e.key === 'Escape') close();
     };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [selected]);
+  }, [isOpen, close]);
 
   return (
     <div className="page-section" id="projects">
-      <h1 className="section-title">Projects</h1>
+      <SectionTitle>Projects</SectionTitle>
       <div className="projects-grid">
         {projects.map((p, i) => (
           <div
             key={i}
+            ref={el => { cards.current[i] = el; }}
             className="project panel"
             role="button"
             tabIndex={0}
-            onClick={() => setSelected(i)}
+            onClick={() => open(i)}
             onMouseMove={e => {
               const box = e.currentTarget.getBoundingClientRect();
               e.currentTarget.style.setProperty('--light-x', `${e.clientX - box.left}px`);
@@ -546,7 +612,7 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
             onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setSelected(i);
+                open(i);
               }
             }}
           >
@@ -569,31 +635,70 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
       </div>
 
       {selected !== null && (
-        <div className="project-modal" onClick={() => setSelected(null)}>
+        <div className="project-modal" ref={modal} onClick={close}>
           <div className="modal-backdrop" />
-          <div className={`modal-card ${mode}`} onClick={e => e.stopPropagation()}>
-            <div className="modal-section modal-title">
+          <div
+            key={selected}
+            className={`modal-card ${mode} ${slide}`}
+            role="dialog"
+            aria-modal="true"
+            aria-label={projects[selected].title}
+            onClick={e => e.stopPropagation()}
+            onScroll={e => {
+              const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
+              const progress = scrollTop / Math.max(1, scrollHeight - clientHeight);
+              e.currentTarget.style.setProperty('--progress', `${progress}`);
+            }}
+          >
+            <div className="modal-title">
               <h2>{projects[selected].title}</h2>
-              <button className="modal-close" aria-label="Close" onClick={() => setSelected(null)}>
-                &times;
-              </button>
+              <div className="modal-controls">
+                <button aria-label="Previous project" onClick={() => flip(-1)}><PrevIcon /></button>
+                <button aria-label="Next project" onClick={() => flip(1)}><NextIcon /></button>
+                <button className="modal-close" aria-label="Close" onClick={close}>
+                  &times;
+                </button>
+              </div>
             </div>
 
-            {/* ✅ New Meta Section */}
-            <div className="modal-section project-meta">
-              <div><strong>👤 Role:</strong> {projects[selected].role}</div>
-              <div><strong>🗓️ Date:</strong> {projects[selected].date}</div>
-              <div><strong>🔧 Skills:</strong> {projects[selected].skills}</div>
+            <div className="modal-intro">
+              <figure>
+                <img src={projects[selected].content[0].img} alt="Screenshot 1" />
+              </figure>
+
+              <div className="modal-info">
+                <h3>Overview</h3>
+                <p>{projects[selected].desc}</p>
+                <div className="project-meta">
+                  <div><strong className="with-icon"><RoleIcon className="meta-icon" />Role:</strong> {projects[selected].role}</div>
+                  <div><strong className="with-icon"><DateIcon className="meta-icon" />Date:</strong> {projects[selected].date}</div>
+                  <div>
+                    <strong className="with-icon"><SkillsIcon className="meta-icon" />Skills:</strong>
+                    <div className="chip-container">
+                      {projects[selected].skills.map(skill => (
+                        <Chip key={skill} className="chip" label={skill.replace(/,\s*$/, '')} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="modal-section">
-              <h3>Overview</h3>
-              <p>{projects[selected].desc}</p>
+            <div
+              className="modal-body"
+              onClick={e => {
+                const summary = (e.target as HTMLElement).closest('summary');
+                if (!summary) return;
+                e.preventDefault();
+                glide(summary.parentElement as HTMLDetailsElement);
+              }}
+            >
               {projects[selected].content.map((section, idx) => (
                 <div key={idx} className="gallery-item">
-                {section.img && <img src={section.img} alt={`Screenshot ${idx + 1}`} />}
-                {section.text && <p>{section.text}</p>}
-                {section.custom && section.custom}
+                  {/* The first photo is already shown beside the overview. */}
+                  {section.img && idx > 0 && <img src={section.img} alt={`Screenshot ${idx + 1}`} />}
+                  {section.text && <p>{section.text}</p>}
+                  {section.custom && section.custom}
                 </div>
               ))}
             </div>
