@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.d188e469.css",
-    "main.js": "/static/js/main.f81b22e5.js",
+    "main.css": "/static/css/main.38b8d7a5.css",
+    "main.js": "/static/js/main.dac78308.js",
     "static/js/453.b05d8aa5.chunk.js": "/static/js/453.b05d8aa5.chunk.js",
     "static/media/IMG_3760.jpg": "/static/media/IMG_3760.19f6c266d2e4d1938d16.jpg",
     "static/media/IMG_3745.png": "/static/media/IMG_3745.80af5ba03e2aa4f1f56d.png",
@@ -65,12 +65,12 @@
     "static/media/fusionLogo.png": "/static/media/fusionLogo.a4c8a909b0b6bf80b287.png",
     "static/media/almagLogo.webp": "/static/media/almagLogo.d46ab3f73c075eea849e.webp",
     "index.html": "/index.html",
-    "main.d188e469.css.map": "/static/css/main.d188e469.css.map",
-    "main.f81b22e5.js.map": "/static/js/main.f81b22e5.js.map",
+    "main.38b8d7a5.css.map": "/static/css/main.38b8d7a5.css.map",
+    "main.dac78308.js.map": "/static/js/main.dac78308.js.map",
     "453.b05d8aa5.chunk.js.map": "/static/js/453.b05d8aa5.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d188e469.css",
-    "static/js/main.f81b22e5.js"
+    "static/css/main.38b8d7a5.css",
+    "static/js/main.dac78308.js"
   ]
 }
