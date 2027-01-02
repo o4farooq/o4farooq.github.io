@@ -7,12 +7,12 @@ import cyberLight from '../assets/images/cyberLogo.png.webp';
 
 import cadLogo    from '../assets/images/autoLogo.svg.png';
 import swLogo     from '../assets/images/SolidWorks-Logo.png';
-import matLogo    from '../assets/images/MatlabLogo.png';
-import plusLogo   from '../assets/images/IC++Logo.svg.png';
+import matLogo    from '../assets/images/web/matlablogo.webp';
+import plusLogo   from '../assets/images/web/ic-logo.webp';
 import ansysLight from '../assets/images/ANSLogo.png';
 import ansysDark  from '../assets/images/ANSYSLogo.png';
 import fusionLogo from '../assets/images/fusionLogo.png';
-import visualLogo from '../assets/images/Visual-Studio-Logo-2019.png';
+import visualLogo from '../assets/images/web/visual-studio-logo-2019.webp';
 
 import SchoolIcon from '@mui/icons-material/SchoolOutlined';
 import MedalIcon from '@mui/icons-material/WorkspacePremiumOutlined';
