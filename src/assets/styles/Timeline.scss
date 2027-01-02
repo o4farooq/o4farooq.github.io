@@ -89,7 +89,7 @@ $companies: tesla, owens, almag, vision;
     /* First column fits the longest job title, so the location starts in the
        same place for every role. Extra width keeps it midway on big screens. */
     grid-template-columns:
-      calc(var(--title-size) * 19.1 + max(0px, (100vw - 1440px) * 0.38)) auto minmax(0, 1fr);
+      calc(var(--title-size) * 17.8 + max(0px, (100vw - 1440px) * 0.38)) auto minmax(0, 1fr);
     grid-template-rows: repeat(6, auto) 1fr;
     min-width: 0;
     visibility: hidden;

@@ -21,6 +21,15 @@ import Chip from '@mui/material/Chip';
 import SectionTitle from './SectionTitle';
 import '../assets/styles/Expertise.scss';
 
+/* Moved up a term? Change CURRENT_TERM and the whole Education card follows. */
+const CURRENT_TERM = "3A";
+const TERMS = ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B"];
+
+const termState = (term: string) => {
+  const ahead = TERMS.indexOf(term) - TERMS.indexOf(CURRENT_TERM);
+  return ahead < 0 ? "done" : ahead === 0 ? "now" : "next";
+};
+
 const labelsFirst = [
   "Dynamics II",
   "Circuits II",
@@ -136,12 +145,17 @@ function Expertise({ mode }: { mode: string }) {
           <h3>BASc in <span className="underlined">Mechanical Engineering</span></h3>
 
           <div className="details">
-            <p className="detail-text">
-              <span className="detail-value">Mechatronics Specialization</span>
-            </p>
-            <p className="detail-text term">
-              <span className="detail-value">Term 3A</span>
-            </p>
+            <div className="detail-row">
+              <p className="detail-value">Mechatronics Specialization</p>
+              <p className="detail-value term">Term {CURRENT_TERM}</p>
+            </div>
+            <ol className="term-track" aria-label="Progress through the degree">
+              {TERMS.map(term => (
+                <li key={term} className={termState(term)} aria-current={term === CURRENT_TERM ? "step" : undefined}>
+                  {term}
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
 

@@ -40,7 +40,7 @@ const labelsAlmag = [
 const labelsVision = [
   "AutoCAD",
   "3D Printing",
-  "Root Cause Analysis",
+  "RCA",
 ];
 
 const Timeline: React.FC<TimelineProps> = ({ mode }) => {
@@ -150,7 +150,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
               <div className="tesla text">
 
                 <h1 className="tab-heading">
-                  Mechanical Design Engineering Intern
+                  Mechanical Engineering Intern
                 </h1>
 
                 <p className="term-text">
@@ -200,7 +200,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
               <div className="owens text">
 
                 <h1 className="tab-heading">
-                  Mechanical Design Engineering Intern
+                  Mechanical Engineering Intern
                 </h1>
 
                 <p className="term-text">
@@ -310,7 +310,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
               <div className="vision text">
 
                 <h1 className="tab-heading">
-                  Mechanical Design Engineering Intern
+                  Mechanical Engineering Intern
                 </h1>
 
                 <p className="term-text">

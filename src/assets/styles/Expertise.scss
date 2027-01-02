@@ -134,44 +134,84 @@
 
   /* Runs edge to edge along the bottom of the panel. */
   .details {
-    display: grid;
-    grid-template-columns: auto 1fr;
+    --now: #14b6f5;
+    --now-text: linear-gradient(90deg, #00d2ff, #14a1f0);
+    --done: var(--accent);
+
     margin: 0 calc(-1 * var(--tile-pad)) calc(-1 * var(--tile-pad));
+    padding: clamp(16px, 1.5vw, 22px) var(--tile-pad) clamp(20px, 1.9vw, 28px);
     border-top: var(--box-width) solid var(--gold-line);
   }
 
-  .detail-text {
+  .detail-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35em;
-    margin: 0;
-    padding: clamp(18px, 1.9vw, 28px) var(--tile-pad);
-    font-size: clamp(1rem, 1.35vw, 1.2rem);
-    line-height: 1.4;
-
-    + .detail-text {
-      padding-inline: clamp(20px, 2vw, 32px);
-      border-left: var(--box-width) solid var(--gold-line);
-    }
+    justify-content: space-between;
+    gap: 4px 16px;
   }
 
   .detail-value {
-    font-weight: 600;
-  }
-
-  .detail-text:not(.term) .detail-value {
+    margin: 0;
     background-image: var(--gold);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .term {
-    justify-content: center;
-    padding-block: 12px;
+    background-image: var(--now-text);
     font-size: clamp(1.5rem, 2.4vw, 2.1rem);
     line-height: 1.2;
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
+
+  /* One bar per term: finished, current, still to come. */
+  .term-track {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    margin: clamp(12px, 1.2vw, 18px) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    li::before {
+      content: "";
+      display: block;
+      height: 8px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      background: var(--line);
+    }
+
+    .done::before {
+      background: var(--done);
+    }
+
+    .now {
+      color: var(--now);
+    }
+
+    .now::before {
+      background: var(--now);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--now) 70%, transparent);
+    }
+
+    .next {
+      color: var(--ink-muted);
+    }
+  }
+}
+
+/* Navy for finished terms, brighter blue for the current one. */
+.light-mode .education .details {
+  --now: #2a6ff0;
+  --now-text: var(--gold-bright);
+  --done: #0b2559;
 }
 
 .waterloo-logo {
@@ -318,22 +358,6 @@
 
     &.wide img {
       width: 132px;
-    }
-  }
-}
-
-@media (max-width: 480px) {
-  .education .details {
-    grid-template-columns: minmax(0, 1fr);
-
-    .detail-text + .detail-text {
-      padding-inline: var(--tile-pad);
-      border-top: var(--box-width) solid var(--gold-line);
-      border-left: 0;
-    }
-
-    .term {
-      justify-content: flex-start;
     }
   }
 }
