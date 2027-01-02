@@ -90,16 +90,12 @@ $companies: tesla, owens, almag, vision;
        same place for every role. Extra width keeps it midway on big screens. */
     grid-template-columns:
       calc(var(--title-size) * 17.8 + max(0px, (100vw - 1440px) * 0.38)) auto minmax(0, 1fr);
-    grid-template-rows: repeat(6, auto) 1fr;
+    grid-template-rows: repeat(3, auto) 1fr;
     min-width: 0;
     visibility: hidden;
 
-    /* Jot notes, one under the other. */
     p {
-      grid-column: 1 / -1;
-      margin: 0 0 16px;
-      padding-left: 0.62em;
-      text-indent: -0.62em;
+      margin: 0;
       font-size: clamp(1rem, 1.35vw, 1.2rem);
       line-height: 1.5;
     }
@@ -108,7 +104,6 @@ $companies: tesla, owens, almag, vision;
        The company line is unwrapped so both its parts can sit in the grid. */
     p.term-text {
       display: contents;
-      text-indent: 0;
     }
 
     p.date-text {
@@ -119,8 +114,6 @@ $companies: tesla, owens, almag, vision;
       align-items: center;
       gap: 10px;
       margin-bottom: var(--head-gap);
-      padding: 0;
-      text-indent: 0;
       white-space: nowrap;
 
       /* The calendar says it on screen; screen readers still get the word. */
@@ -179,6 +172,48 @@ $companies: tesla, owens, almag, vision;
   }
 
   /*===============================
+    Jot notes
+  ===============================*/
+  .notes {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    line-height: 1.45;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--tile);
+      color: var(--ink-muted);
+    }
+
+    b {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    svg {
+      flex: none;
+      box-sizing: border-box;
+      width: 50px;
+      height: 50px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--gold-tint);
+      color: var(--accent-text);
+    }
+  }
+
+  /*===============================
     Skills
   ===============================*/
   .flex-chips {
@@ -188,9 +223,7 @@ $companies: tesla, owens, almag, vision;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    margin-top: 12px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+    margin-top: 24px;
   }
 
   .chip-title {
@@ -225,14 +258,14 @@ $companies: tesla, owens, almag, vision;
     animation: roleIn 0.35s ease-out;
 
     /* Jot notes, then the skills, drop in one after another. */
-    > p:not(.term-text, .date-text),
+    .notes li,
     > .flex-chips {
       animation: noteIn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     }
 
-    @for $n from 3 through 8 {
-      > p:nth-of-type(#{$n}) {
-        animation-delay: #{($n - 2) * 80ms};
+    @for $n from 1 through 4 {
+      .notes li:nth-child(#{$n}) {
+        animation-delay: #{$n * 80ms};
       }
     }
 
@@ -256,7 +289,7 @@ $companies: tesla, owens, almag, vision;
   .vt-container {
     .text {
       grid-template-columns: 190px minmax(0, 1fr);
-      grid-template-rows: repeat(7, auto) 1fr;
+      grid-template-rows: repeat(4, auto) 1fr;
 
       p.date-text {
         grid-row: 3;
@@ -274,6 +307,14 @@ $companies: tesla, owens, almag, vision;
       grid-row: 3;
       grid-column: 1;
     }
+  }
+}
+
+/* One tile per row once two would be too narrow to read. */
+@media (max-width: 1000px) {
+  .vt-container .notes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 }
 
@@ -321,10 +362,6 @@ $companies: tesla, owens, almag, vision;
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: none;
 
-      p {
-        margin-bottom: 12px;
-      }
-
       p.date-text {
         grid-row: 4;
         grid-column: 1;
@@ -334,6 +371,22 @@ $companies: tesla, owens, almag, vision;
 
     .term-place {
       margin-bottom: 8px;
+    }
+
+    .notes {
+      gap: 10px;
+
+      li {
+        gap: 12px;
+        padding: 12px;
+      }
+
+      svg {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        border-radius: 10px;
+      }
     }
 
     /* Sized so the longest company name stays on one line. */
@@ -351,7 +404,8 @@ $companies: tesla, owens, almag, vision;
 
 @media (prefers-reduced-motion: reduce) {
   .vt-container .text,
-  .vt-container .text > * {
+  .vt-container .text > *,
+  .vt-container .notes li {
     animation: none !important;
   }
 

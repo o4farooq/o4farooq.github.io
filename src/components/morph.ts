@@ -48,6 +48,7 @@ export function morph(card: HTMLElement | null, modal: HTMLElement, opening: boo
   copy.removeAttribute("tabindex");
   copy.removeAttribute("role");
   copy.style.opacity = "";
+  if (card.matches(":hover, :focus-visible")) copy.classList.add("show-skills");
   shell.appendChild(copy);
   modal.appendChild(shell);
 

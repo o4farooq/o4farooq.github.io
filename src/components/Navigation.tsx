@@ -4,19 +4,12 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
-import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import LightModeIcon from '@mui/icons-material/LightMode';
-import List from '@mui/material/List';
-import ListIcon from '@mui/icons-material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
 import MenuIcon from '@mui/icons-material/Menu';
 import Toolbar from '@mui/material/Toolbar';
+import PhoneMenu from './PhoneMenu';
 
-const drawerWidth = 240;
 const navItems = [['About', 'expertise'], ['Experience', 'history'], ['Projects', 'projects'], ['Contact', 'contact']];
 
 function Navigation({parentToChild, modeChange}: any) {
@@ -96,20 +89,14 @@ function Navigation({parentToChild, modeChange}: any) {
     }
   };
 
-  const drawer = (
-    <Box className="navigation-bar-responsive" onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <p className="mobile-menu-top"><ListIcon/>Menu</p>
-      <Divider />
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item[0]} disablePadding>
-            <ListItemButton aria-current={active === item[1] || undefined} sx={{ textAlign: 'center' }} onClick={() => scrollToSection(item[1])}>
-              <ListItemText primary={item[0]} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
+  const modeButton = (
+    <IconButton
+      color="inherit"
+      aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={(e) => modeChange(e.currentTarget)}
+    >
+      {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+    </IconButton>
   );
 
   return (
@@ -119,20 +106,14 @@ function Navigation({parentToChild, modeChange}: any) {
         <Toolbar className='navigation-bar'>
           <IconButton
             color="inherit"
-            aria-label="open drawer"
+            aria-label="Open menu"
             edge="start"
             onClick={handleDrawerToggle}
             sx={{ mr: 2, display: { sm: 'none' } }}
           >
             <MenuIcon />
           </IconButton>
-          <IconButton
-            color="inherit"
-            aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            onClick={(e) => modeChange(e.currentTarget)}
-          >
-            {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
-          </IconButton>
+          {modeButton}
           <Box ref={links} className="nav-links" sx={{ display: { xs: 'none', sm: 'block' } }}>
             {navItems.map((item) => (
               <Button key={item[0]} aria-current={active === item[1] || undefined} onClick={() => scrollToSection(item[1])} sx={{ color: '#fff' }}>
@@ -143,23 +124,15 @@ function Navigation({parentToChild, modeChange}: any) {
           </Box>
         </Toolbar>
       </AppBar>
-      <nav>
-        <Drawer
-          className={`nav-drawer ${mode}`}
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{
-            keepMounted: true, // Better open performance on mobile.
-          }}
-          sx={{
-            display: { xs: 'block', sm: 'none' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
-          }}
-        >
-          {drawer}
-        </Drawer>
-      </nav>
+      <PhoneMenu
+        items={navItems}
+        active={active}
+        mode={mode}
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        onPick={scrollToSection}
+        modeButton={modeButton}
+      />
     </Box>
   );
 }

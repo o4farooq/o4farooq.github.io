@@ -6,54 +6,58 @@
   gap: clamp(14px, 1.5vw, 22px);
 }
 
+/* The picture fills the card, with the name on a glass strip over it. */
 .project {
+  --glass: rgba(8, 8, 9, 0.86);
   position: relative;
   grid-column: span 2;
-  display: flex;
-  flex-direction: column;
+  aspect-ratio: 5 / 4;
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease;
+
+  .light-mode & {
+    --glass: rgba(255, 255, 255, 0.88);
+  }
 
   &:nth-child(4) {
     grid-column: 2 / 4;
   }
 
-  /* Soft gold light that follows the cursor (position set in Project.tsx). */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      340px circle at var(--light-x, 50%) var(--light-y, 50%),
-      var(--gold-spot),
-      transparent 70%
-    );
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
+  &:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
   }
 
   .project-image {
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .whole img {
+    object-fit: contain;
+    object-position: 50% 25%;
   }
 
   .project-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-    padding: clamp(20px, 1.9vw, 28px);
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 13px 14px 13px 18px;
+    border: var(--box-width) solid var(--gold-line);
+    border-radius: 12px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
   .project-heading {
@@ -84,6 +88,29 @@
     color: var(--accent-text);
     transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s ease;
   }
+
+  /* Folded away until the card is pointed at, or scrolled to on a phone. */
+  .project-skills {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+
+    > div {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .chip-container {
+      padding-top: 14px;
+    }
+  }
+
+  &.show-skills .project-skills,
+  &:focus-visible .project-skills {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 }
 
 .chip-container {
@@ -97,11 +124,7 @@
     transform: translateY(-6px);
     border-color: var(--edge);
 
-    &::after {
-      opacity: 1;
-    }
-
-    img {
+    .project-image {
       transform: scale(1.05);
     }
 
@@ -109,6 +132,11 @@
       background: var(--accent);
       color: var(--on-accent);
       transform: rotate(45deg);
+    }
+
+    .project-skills {
+      grid-template-rows: 1fr;
+      opacity: 1;
     }
   }
 }
@@ -135,6 +163,11 @@
 
   .project:nth-child(n) {
     grid-column: auto;
+  }
+
+  /* Keeps three skills on one line. */
+  .project .chip .MuiChip-label {
+    padding: 0 9px;
   }
 }
 
@@ -503,12 +536,9 @@
   .project {
     width: 100%;
     height: 100%;
+    aspect-ratio: auto;
     border: 0;
     transform: none;
-  }
-
-  .project-body {
-    justify-content: flex-start;
   }
 }
 
@@ -549,13 +579,14 @@
   }
 
   .project,
-  .project img,
+  .project .project-image,
+  .project .project-skills,
   .project .project-arrow {
     transition: none;
   }
 
   .project:hover,
-  .project:hover img {
+  .project:hover .project-image {
     transform: none;
   }
 }

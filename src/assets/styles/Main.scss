@@ -208,6 +208,69 @@
   50% { transform: translateY(6px) rotate(-45deg); }
 }
 
+/* "Omer" as a gold outline: the stroke sits behind a fill, so only its outer
+   half shows and the letters stay clean where they overlap. */
+.wireframe {
+  position: relative;
+  display: inline-block;
+  color: var(--wire-fill, #070707);
+  -webkit-text-stroke: 4px var(--accent);
+  paint-order: stroke fill;
+}
+
+.light-mode .wireframe {
+  --wire-fill: #eef1f6;
+}
+
+/* Cutting-plane line, as on an engineering drawing. Sized in em so it keeps
+   its place as the name scales. */
+.section-line {
+  position: absolute;
+  top: -0.22em;
+  bottom: -0.2em;
+  left: calc(100% + 0.13em);
+  border-left: 2px dashed var(--accent);
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+
+  /* One arrow and letter at each end. */
+  i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    width: 0.17em;
+    height: 2px;
+    background: var(--accent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      right: -2px;
+      border: solid transparent;
+      border-width: 0.028em 0 0.028em 0.075em;
+      border-left-color: var(--accent);
+    }
+
+    &::after {
+      content: "A";
+      position: absolute;
+      left: calc(100% + 0.4em);
+      font-size: clamp(0.95rem, 1.5vw, 1.6rem);
+      font-style: normal;
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    + i {
+      top: auto;
+      bottom: 0;
+    }
+  }
+}
+
 @keyframes heroRise {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
@@ -284,35 +347,6 @@
   }
 }
 
-/*===============================
-  Phone menu
-===============================*/
-.nav-drawer {
-  .MuiDrawer-paper {
-    border-right: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--ink);
-  }
-
-  .MuiDivider-root {
-    border-color: var(--line);
-  }
-
-  .navigation-bar-responsive p,
-  .navigation-bar-responsive span {
-    color: var(--ink);
-    font-family: var(--display);
-  }
-
-  .MuiListItemButton-root {
-    min-height: 52px;
-
-    &[aria-current] {
-      box-shadow: inset 3px 0 0 var(--accent);
-    }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .btn-gear {
     transition: none !important;
@@ -337,6 +371,48 @@
   .about-section {
     h1 {
       font-size: clamp(3.5rem, 20.5vw, 8.5rem);
+    }
+
+    /* The name takes two lines here, so the section line runs between them. */
+    .wireframe {
+      display: block;
+      margin-bottom: 0.34em;
+      -webkit-text-stroke-width: 3px;
+    }
+
+    .section-line {
+      top: auto;
+      bottom: -0.2em;
+      left: calc(0.04em + 1.5rem);
+      width: calc(100% - 0.04em - 3rem);
+      border-top: 2px dashed var(--accent);
+      border-left: 0;
+
+      i {
+        top: -1px;
+        width: 0;
+        height: 0;
+        background: none;
+
+        &::before {
+          display: none;
+        }
+
+        &::after {
+          left: -1.5rem;
+        }
+
+        + i {
+          right: 0;
+          bottom: auto;
+          left: auto;
+
+          &::after {
+            right: -1.5rem;
+            left: auto;
+          }
+        }
+      }
     }
 
     .hero-row {

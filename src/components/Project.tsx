@@ -76,6 +76,8 @@ interface ProjectData {
   title: string;
   href: string;
   thumb: string;
+  /* For a picture too wide to crop: shows all of it on this background. */
+  backdrop?: string;
   desc: string;
   tags: string[];
   role: string;
@@ -381,6 +383,7 @@ const projects: ProjectData[] = [
     title: "⚙️ ENG-Careers",
     href: "https://eng-careers.weebly.com",
     thumb: thumb2,
+    backdrop: "linear-gradient(90deg, #8174f8, #69bdec)",
     desc: "Developed a website to guide Ontario students pursuing mechanical or civil engineering by outlining a clear educational path through the University of Toronto. The site featured interactive tree diagrams, detailed high school course requirements, and tips on applying to engineering programs and graduate studies. (Link at the bottom)",
     tags: ["Weebly"],
     role: "Website Designer",
@@ -560,6 +563,21 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
     }, morph(cards.current[selected], modal.current, false));
   }, [selected]);
 
+  // Touch screens have no hover, so there the skills slide up as a card scrolls into view.
+  useEffect(() => {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.add('show-skills');
+        observer.unobserve(target);
+      }),
+      { threshold: 0.7 }
+    );
+    cards.current.forEach(card => card && observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   // Holds the page still behind the pop-up and puts it back exactly afterwards.
   useLayoutEffect(() => {
     if (!isOpen) return;
@@ -604,11 +622,6 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
             role="button"
             tabIndex={0}
             onClick={() => open(i)}
-            onMouseMove={e => {
-              const box = e.currentTarget.getBoundingClientRect();
-              e.currentTarget.style.setProperty('--light-x', `${e.clientX - box.left}px`);
-              e.currentTarget.style.setProperty('--light-y', `${e.clientY - box.top}px`);
-            }}
             onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -616,7 +629,7 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
               }
             }}
           >
-            <div className="project-image">
+            <div className={`project-image${p.backdrop ? ' whole' : ''}`} style={{ background: p.backdrop }}>
               <img src={p.thumb} alt={p.title} />
             </div>
             <div className="project-body">
@@ -624,10 +637,14 @@ export default function Project({ mode }: { mode: 'light' | 'dark' }) {
                 <h2>{p.title}</h2>
                 <ArrowIcon className="project-arrow" />
               </div>
-              <div className="chip-container">
-                {p.tags.map((tag, idx) => (
-                  <Chip key={idx} className="chip" label={tag} />
-                ))}
+              <div className="project-skills">
+                <div>
+                  <div className="chip-container">
+                    {p.tags.map((tag, idx) => (
+                      <Chip key={idx} className="chip" label={tag} />
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

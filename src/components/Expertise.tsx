@@ -142,7 +142,7 @@ function Expertise({ mode }: { mode: string }) {
             onDragStart={e => e.preventDefault()}
           />
 
-          <h3>BASc in <span className="underlined">Mechanical Engineering</span></h3>
+          <h3><span className="degree-type">BASc in</span> <span className="underlined">Mechanical Engineering</span></h3>
 
           <div className="details">
             <div className="detail-row">

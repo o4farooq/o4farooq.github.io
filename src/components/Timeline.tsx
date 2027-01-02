@@ -4,6 +4,21 @@ import React from "react";
 import Chip from "@mui/material/Chip";
 import HomeIcon from "@mui/icons-material/HomeOutlined";
 import CalendarIcon from "@mui/icons-material/CalendarMonthOutlined";
+import ModelIcon from "@mui/icons-material/ViewInArOutlined";
+import ProcedureIcon from "@mui/icons-material/AssignmentOutlined";
+import DraftIcon from "@mui/icons-material/ArchitectureOutlined";
+import TestIcon from "@mui/icons-material/ScienceOutlined";
+import JigIcon from "@mui/icons-material/PrecisionManufacturingOutlined";
+import BuildIcon from "@mui/icons-material/HandymanOutlined";
+import ImproveIcon from "@mui/icons-material/TrendingUpOutlined";
+import WiringIcon from "@mui/icons-material/ElectricalServicesOutlined";
+import LayoutIcon from "@mui/icons-material/DashboardOutlined";
+import PlanIcon from "@mui/icons-material/MapOutlined";
+import RouteIcon from "@mui/icons-material/RouteOutlined";
+import MeasureIcon from "@mui/icons-material/StraightenOutlined";
+import WindowIcon from "@mui/icons-material/WindowOutlined";
+import WaterIcon from "@mui/icons-material/WaterDropOutlined";
+import AssemblyIcon from "@mui/icons-material/ExtensionOutlined";
 
 import teslaLogo from "../assets/images/tab-tesla.png";
 import owensLogo from "../assets/images/tab-owens.png";
@@ -42,6 +57,52 @@ const labelsVision = [
   "3D Printing",
   "RCA",
 ];
+
+interface Note {
+  Icon: React.ElementType;
+  /* The bold start of the note, then the rest of the sentence. */
+  lead: string;
+  rest: string;
+}
+
+const notesTesla: Note[] = [
+  { Icon: ModelIcon, lead: "Reviewed 3D CAD models", rest: "to determine structural collision repair feasibility" },
+  { Icon: ProcedureIcon, lead: "Developed and presented", rest: "structural collision repair procedures for approval" },
+  { Icon: DraftIcon, lead: "Designed service parts", rest: "in CAD and produced detailed 2D drawings" },
+  { Icon: TestIcon, lead: "Performed hands-on testing,", rest: "validation, and root cause investigations" },
+];
+
+const notesOwens: Note[] = [
+  { Icon: JigIcon, lead: "Designed 4 production jigs", rest: "in Autodesk Inventor using GD&T" },
+  { Icon: BuildIcon, lead: "Drove aluminum fabrication", rest: "of the jigs and verified fit-up" },
+  { Icon: ImproveIcon, lead: "Added a cut-guiding fixture,", rest: "raising Cpk from 1.02 to 1.38 and cutting scrap by 18%" },
+  { Icon: WiringIcon, lead: "Produced 40+ AutoCAD Electrical schematics", rest: "with PLCs, I/O, E-stops, and relays" },
+];
+
+const notesAlmag: Note[] = [
+  { Icon: LayoutIcon, lead: "Led equipment layout optimization", rest: "for Tesla's automotive manufacturing project" },
+  { Icon: PlanIcon, lead: "Produced detailed plant layouts", rest: "in AutoCAD for two facilities totaling 140,000 sq ft" },
+  { Icon: RouteIcon, lead: "Reduced internal travel distance by 37%", rest: "to boost part flow and efficiency" },
+  { Icon: MeasureIcon, lead: "Designed a CNC fixture", rest: "in SolidWorks applying GD&T and tolerance stack-up analysis" },
+];
+
+const notesVision: Note[] = [
+  { Icon: WindowIcon, lead: "Created 8+ GD&T-compliant 3D window profile designs", rest: "for 3D printing and testing" },
+  { Icon: TestIcon, lead: "Prototyped and tested window components", rest: "for strength, waterproofing, and presentation" },
+  { Icon: WaterIcon, lead: "Boosted waterproofing by 22%", rest: "through RCA testing under wind and rain simulations" },
+  { Icon: AssemblyIcon, lead: "Applied DFA principles", rest: "in AutoCAD to redesign window profiles for easier assembly" },
+];
+
+const Notes = ({ notes }: { notes: Note[] }) => (
+  <ul className="notes">
+    {notes.map(({ Icon, lead, rest }) => (
+      <li key={lead}>
+        <Icon />
+        <span><b>{lead}</b> {rest}</span>
+      </li>
+    ))}
+  </ul>
+);
 
 const Timeline: React.FC<TimelineProps> = ({ mode }) => {
   return (
@@ -164,19 +225,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
                   <CalendarIcon className="meta-icon" />
                   <span><strong>Date:</strong> September 2026 – December 2026</span>
                 </p>
-
-                <p>
-                • Reviewed 3D CAD models to determine structural collision repair feasibility
-                </p>
-                <p>
-                • Developed and presented structural collision repair procedures for approval
-                </p>
-                <p>
-                • Designed service parts in CAD and produced detailed 2D drawings
-                </p>
-                <p>
-                • Performed hands-on testing, validation, and root cause investigations
-                </p>
+                <Notes notes={notesTesla} />
 
                 <div className="flex-chips">
 
@@ -214,22 +263,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
                   <CalendarIcon className="meta-icon" />
                   <span><strong>Date:</strong> January 2026 – April 2026</span>
                 </p>
-
-                <p>
-                  • Designed 4 production jigs in Autodesk Inventor using GD&T
-                </p>
-
-                <p>
-                  • Drove aluminum fabrication of the jigs and verified fit-up
-                </p>
-
-                <p>
-                  • Added a cut-guiding fixture, raising Cpk from 1.02 to 1.38 and cutting scrap by 18%
-                </p>
-
-                <p>
-                  • Produced 40+ AutoCAD Electrical schematics with PLCs, I/O, E-stops, and relays
-                </p>
+                <Notes notes={notesOwens} />
 
                 <div className="flex-chips">
 
@@ -267,26 +301,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
                   <CalendarIcon className="meta-icon" />
                   <span><strong>Date:</strong> May 2025 – August 2025</span>
                 </p>
-
-                <p>
-                  • Led equipment layout optimization for Tesla's automotive
-                  manufacturing project
-                </p>
-
-                <p>
-                  • Produced detailed plant layouts in AutoCAD for two facilities
-                  totaling 140,000 sq ft
-                </p>
-
-                <p>
-                  • Reduced internal travel distance by 37% to boost part flow
-                  and efficiency
-                </p>
-
-                <p>
-                  • Designed a CNC fixture in SolidWorks applying GD&T and
-                  tolerance stack-up analysis
-                </p>
+                <Notes notes={notesAlmag} />
 
                 <div className="flex-chips">
 
@@ -324,26 +339,7 @@ const Timeline: React.FC<TimelineProps> = ({ mode }) => {
                   <CalendarIcon className="meta-icon" />
                   <span><strong>Date:</strong> January 2024 – April 2024</span>
                 </p>
-
-                <p>
-                  • Created 8+ GD&T-compliant 3D window profile designs for
-                  3D printing and testing
-                </p>
-
-                <p>
-                  • Prototyped and tested window components for strength,
-                  waterproofing, and presentation
-                </p>
-
-                <p>
-                  • Boosted waterproofing by 22% through RCA testing under
-                  wind and rain simulations
-                </p>
-
-                <p>
-                  • Applied DFA principles in AutoCAD to redesign window
-                  profiles for easier assembly
-                </p>
+                <Notes notes={notesVision} />
 
                 <div className="flex-chips">
 

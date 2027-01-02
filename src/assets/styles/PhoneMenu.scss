@@ -1,0 +1,141 @@
+.nav-drawer {
+  .MuiBackdrop-root {
+    background: rgba(0, 0, 0, 0.66);
+  }
+
+  .MuiDrawer-paper {
+    box-sizing: border-box;
+    width: min(300px, 84vw);
+    padding: 0 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    border-right: var(--box-width) solid var(--gold-line);
+    background:
+      radial-gradient(120% 50% at 100% 0%, var(--gold-tint), transparent 70%),
+      var(--panel);
+    color: var(--ink);
+    font-family: var(--display);
+  }
+
+  /* The X lands where the menu button was. */
+  .menu-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    margin-left: calc(var(--gutter) - 30px);
+
+    .MuiIconButton-root {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  .menu-name {
+    margin: 12px 8px 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.55rem;
+    font-stretch: 112%;
+    font-weight: 640;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  nav {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.18rem;
+    font-weight: 560;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+
+    &[aria-current] {
+      background: var(--gold-tint);
+      color: var(--accent-text);
+
+      .menu-icon {
+        border-color: var(--edge);
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+    }
+  }
+
+  &.open .menu-link {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Links follow the panel in, one after another. */
+  @for $i from 1 through 4 {
+    &.open .menu-link:nth-child(#{$i}) {
+      transition-delay: #{60 + $i * 50}ms;
+    }
+  }
+
+  .menu-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    width: 42px;
+    height: 42px;
+    border: var(--box-width) solid var(--gold-line);
+    border-radius: 50%;
+    background: var(--gold-tint);
+    color: var(--accent-text);
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .menu-resume {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 52px;
+    margin: auto 8px 0;
+    border: var(--box-width) solid var(--box-line);
+    border-radius: 10px;
+    color: var(--ink);
+    font-weight: 600;
+
+    svg {
+      font-size: 1.2rem;
+    }
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer .menu-link {
+    transition: none !important;
+  }
+}

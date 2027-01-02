@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import '../assets/styles/Main.scss';
 import GearIcon from './GearIcon';
+import { RESUME } from './resume';
 
 function Main() {
   const scrollToProjects = () => {
@@ -58,7 +59,14 @@ function Main() {
     <div className="hero">
       <div className="about-section">
         <div className="content">
-          <h1>Omer Farooq</h1>
+          {/* Section line A-A: wireframe on one side, solid on the other. */}
+          <h1>
+            <span className="wireframe">
+              Omer
+              <span className="section-line" aria-hidden="true"><i /><i /></span>
+            </span>{" "}
+            <span className="solid">Farooq</span>
+          </h1>
 
           <div className="hero-row">
             <h2 className="typing-line">
@@ -70,7 +78,7 @@ function Main() {
                 <GearIcon className="btn-gear" />
                 Projects
               </button>
-              <a className="btn resume-btn" href="/Omer Fall 2027 Resume.pdf" target="_blank" rel="noreferrer">
+              <a className="btn resume-btn" href={RESUME} target="_blank" rel="noreferrer">
                 <DescriptionOutlinedIcon /> Resume
               </a>
             </div>
